@@ -104,30 +104,23 @@ def study_session(browser, k, url, label, sample=None):
     k.start()
     k.screen("task_ready")
 
-    k.start_task()                                  # T1: direct quantity entry on the keypad
-    k.press(action("kiosk.start"))
-    k.add("soup")
-    k.press(action("qty.open"))
-    k.press(ui("key", "3"))
-    k.press('[data-fk="submit"]')
-    check(f"{label}: requested quantity shown while committed is unchanged", k.state(
-        "s.lines[0].qty === 1 && document.querySelector('.badge-pending').textContent.includes('Requested 3 (charged for 1)')"))
-    k.physical()
-    k.done()
-
-    k.start_task()                                  # T2: the existing duplicate prompt
+    k.start_task()                                  # S1: duplicate prompt, quantity, removal
     k.screen("help")
     k.press(action("help.choose", option="remove_duplicate"))
     k.idle()
-    k.done()
-
-    k.start_task()                                  # T3: trash on an older row that must be scrolled to
-    k.press(f'[data-action="remove.open"][aria-label="Remove Whole Milk, 1 gal"]')
+    k.add("soup")
+    k.press(action("qty.open", lineId=k.line("soup")))
+    k.press(ui("key", "3"))
+    k.press('[data-fk="submit"]')
+    check(f"{label}: requested quantity shown while committed is unchanged", k.state(
+        "s.lines.find(l => l.sku === 'soup').qty === 1 && document.querySelector('.badge-pending').textContent.includes('Requested 3 (charged for 1)')"))
+    k.physical()
+    k.press(f'[data-action="remove.open"][aria-label="Remove Whole Milk, 1 gal"]')   # oldest row
     k.press(action("remove.confirm", reason="unwanted"))
     k.physical()
     k.done()
 
-    k.start_task()                                  # T4: unreadable barcode, manual entry
+    k.start_task()                                  # S2: unreadable barcode, then produce
     k.scan("cereal")
     k.screen("help")
     k.press(action("help.choose", option="enter_code"))
@@ -135,9 +128,6 @@ def study_session(browser, k, url, label, sample=None):
         k.press(ui("key", digit))
     k.press('[data-fk="submit"]')
     k.physical()
-    k.done()
-
-    k.start_task()                                  # T5: produce search and weighing
     k.press(action("lookup.open"))
     browser.js("document.querySelector('[data-search]').focus()")
     browser.send("Input.insertText", text="gala")
@@ -150,7 +140,7 @@ def study_session(browser, k, url, label, sample=None):
     k.physical()
     k.done()
 
-    k.start_task()                                  # T6: set aside, scan another, resolve, pay
+    k.start_task()                                  # S3: set aside, scan another, resolve, pay
     k.press(action("kiosk.start"))
     k.scan("paper_towels")
     k.press(action("help.choose", option="set_aside"))
@@ -177,7 +167,9 @@ def study_session(browser, k, url, label, sample=None):
 
     doc = k.export()
     outcomes = [t["outcome"] for t in doc["tasks"]]
-    check(f"{label}: all six tasks succeed through the interface", outcomes == ["success"] * 6, outcomes)
+    check(f"{label}: all three scenarios succeed through the interface", outcomes == ["success"] * 3, outcomes)
+    parts = {name: part["passed"] for t in doc["tasks"] for name, part in t["parts"].items()}
+    check(f"{label}: all eight scenario parts are reported as passed", len(parts) == 8 and all(parts.values()), parts)
     check(f"{label}: session completed with no participant or technical errors",
           doc["status"] == "completed" and doc["summary"]["participantErrors"] == 0
           and doc["summary"]["errorsByCategory"]["technical"] == 0, doc["summary"]["errorsByCategory"])
@@ -288,14 +280,14 @@ def reload_resume(browser, k, url):
 def storage_disabled(browser, k, url):
     script = browser.send("Page.addScriptToEvaluateOnNewDocument", source=(
         "Object.defineProperty(window, 'localStorage', {configurable: true, get() { throw new DOMException('blocked', 'SecurityError'); }});"))
-    browser.goto(url)
+    browser.goto(url + "?order=S3,S1,S2")
     speed_up(browser)
     check("storage disabled: a warning is shown", browser.js(
         "document.querySelector('.warning') && document.querySelector('.warning').textContent.includes('may lose')"))
     k.start()
     k.start_task()
     k.press(action("kiosk.start"))
-    k.add("soup")
+    k.add("juice")
     k.press(ui("ask-end"))
     k.press(ui("confirm-yes"))
     check("storage disabled: the session still exports", k.export()["status"] == "abandoned")
@@ -303,7 +295,7 @@ def storage_disabled(browser, k, url):
 
 
 def keyboard(browser, k, url):
-    fresh(browser, url)
+    fresh(browser, url + "?mode=practice")
 
     def focused():
         return browser.js("(() => { const e = document.activeElement; return (e.getAttribute('data-action') || e.getAttribute('data-ui') || e.tagName) + ' ' + (e.getAttribute('data-params') || ''); })()")
@@ -324,7 +316,6 @@ def keyboard(browser, k, url):
 
     activate(ui("start"))
     browser.key("Escape", "Escape", 27)
-    activate(action("task.start"))
     activate(action("kiosk.start"))
     activate(action("scan.item", simItemId="soup"))
     activate('.dock [data-action="physical.confirm"]')
@@ -574,9 +565,9 @@ def next_step_visible(browser, k, url):
 
 
 def url_options(browser, k, url):
-    fresh(browser, url + "?order=T3,T1,T2,T4,T5,T6")
+    fresh(browser, url + "?order=S3,S1,S2")
     k.start()
-    check("?order= sets the task order", k.state("s.tasks.order.join()") == "T3,T1,T2,T4,T5,T6")
+    check("?order= sets the task order", k.state("s.tasks.order.join()") == "S3,S1,S2")
     k.press(ui("ask-end"))
     k.press(ui("confirm-yes"))
 

@@ -1,6 +1,6 @@
 # Self-Checkout Prototype
 
-An interactive, browser-based self-checkout simulation for a CS6750 HCI evaluation. It covers quantity editing, selective removal, Contextual Help, persistent unresolved issues, six study tasks, and a JSON behavior log that the participant submits with a separate survey.
+An interactive, browser-based self-checkout simulation for a CS6750 HCI evaluation. It covers quantity editing, selective removal, Contextual Help, persistent unresolved issues, three study scenarios, and a JSON behavior log that the participant submits with a separate survey.
 
 Everything is simulated. There is no real scanner, scale, payment, employee or retailer system, and a simulated "verification" says nothing about physical item identity or loss-prevention effectiveness. The prototype has not been shown to improve usability; that is what the evaluation is for.
 
@@ -43,7 +43,7 @@ URL options for the researcher:
 | Option | Effect |
 |---|---|
 | `?mode=practice` | Preselects practice mode on the notice page. |
-| `?order=T2,T1,T3,T5,T4,T6` | Sets the study task order (counterbalancing). Ignored if any ID is unknown or repeated. |
+| `?order=S2,S1,S3` | Sets the study task order (counterbalancing). Ignored if any ID is unknown or repeated. |
 
 ## Before you publish it
 
@@ -95,7 +95,7 @@ Layouts, wording and colors were taken from `images/`. Colors were sampled from 
 | `Page-4.png` | Scan next item | `checkout` | Row controls. |
 | `Page-5.png` | Long, scrolling order | `checkout` | Identical items share one row. |
 | `Error-1.png` | Unexpected item in bagging area | `help` (`bagging_mismatch`) | Back link. Shown in practice mode only. |
-| `Error-2.png` | Possible double scan | `help` (`possible_duplicate`) | "Decide later" and Back. Used by task T2. |
+| `Error-2.png` | Possible double scan | `help` (`possible_duplicate`) | "Decide later" and Back. Used by scenario S1. |
 | `Error-3.png` | Scan while awaiting bagging | `checkout` + error banner | Same message text. |
 | `Error-4.png` | Item cannot be scanned | `help` (`unreadable_barcode`) | "Set aside", "I'm not buying this item", Back. |
 | `Error-5.png` | Barcode not identified | `help` (`unknown_product`) | Same additions. |
@@ -152,28 +152,35 @@ All settings are in [js/config.js](js/config.js).
 | `verification.approvalForUnwantedRemoval` | false | Require approval after returning an unwanted item. |
 | `maxQuantity` | 12 | Row limit. |
 | `issuePolicy` | see file | `deferrable` and `blocking` per issue type. |
-| `taskOrder` | T1–T6 | Study order. |
+| `taskOrder` | S1–S3 | Study order. |
 | `surveyUrl` | empty | Adds an "Open survey" link (http/https only). |
 | `condition` | `redesign` | Export label. |
 
 Per task: `goal`, `resetBefore`, `start`, `seed`, `basket`, `duplicateRead`, `duplicatePresentation` (`prompt` or `needs_attention`), `unreadable` (failures before a read; `-1` never), `failVerifications` (number of checks that fail first, default 0), `assistedSku`, `intended`.
 
-### Study tasks (proposed defaults, not validated)
+### Study scenarios (proposed defaults, not validated)
 
-Every task starts with a fresh order (`resetBefore: true`). The task card says so and a `transaction_reset` event records it.
+Participants see them as "Task 1 of 3" and so on. In the configuration, events and export they are tasks with the IDs below. Every scenario starts with a fresh order (`resetBefore: true`). The task card says so and a `transaction_reset` event records it.
 
-| ID | Participant sees | Setup | Success (checked from state, any path) |
-|---|---|---|---|
-| T1 | Buy three cans of Tomato Soup; add all three. | Empty order. | Soup quantity 3, verified, no open soup issue. |
-| T2 | You have one carton of eggs and one loaf of bread; make the order match. | Bread, eggs, then an injected double read of eggs. | Eggs quantity 1, verified, duplicate issue cleared. |
-| T3 | You no longer want the Whole Milk; make sure you are not charged. | Milk is the oldest of five rows. | No milk line; nothing pending for milk. |
-| T4 | Add the box of Cereal. | Cereal barcode never reads. | Cereal quantity 1, verified, unreadable issue cleared (code, lookup or associate). |
-| T5 | Add the Gala Apples. | Eggs on the order. | Exactly one weighed Gala Apples line, verified. |
-| T6 | Buy Paper Towels and Orange Juice; towels first; if they cause a problem, add the juice before sorting it out; then pay. | Towel barcode never reads. | Juice added, every towel problem resolved as Paper Towels, one towel line, checkout complete. Resolving it as another item fails `original_issue_resolved`, even if corrected later. |
+| ID | Scenario | Participant sees | Setup | Success (checked from state, any path) |
+|---|---|---|---|---|
+| S1 | Managing and correcting scanned items | Add three cans of Tomato Soup; you have one carton of eggs; you no longer want the milk, so make sure you are not charged; keep your other items. | Milk (oldest), bread, juice, cereal, eggs, then an injected double read of eggs. | Soup quantity 3 and eggs 1, both verified; no milk line or pending milk change; duplicate cleared; one each of bread, juice and cereal. |
+| S2 | Handling scanning difficulties | Add the box of Cereal and the Gala Apples. | Eggs and bread on the order. Cereal barcode never reads. | Cereal quantity 1, verified, unreadable issue cleared (code, lookup or associate); exactly one weighed Gala Apples line, verified. |
+| S3 | Managing interrupted checkout | Buy Paper Towels and Orange Juice; towels first; if they cause a problem, add the juice before sorting it out; then pay. | Towel barcode never reads. | Juice added, every towel problem resolved as Paper Towels, one towel line, checkout complete. Resolving it as another item fails `original_issue_resolved`, even if corrected later. |
+
+Each scenario is also scored by part, in `tasks[].parts`:
+
+| ID | Parts |
+|---|---|
+| S1 | `quantity_adjustment`, `duplicate_correction`, `item_removal` |
+| S2 | `barcode_recovery`, `produce_identification` |
+| S3 | `continued_scanning`, `issue_resolution`, `payment` |
+
+`other_items_kept` (S1) counts toward the scenario outcome but belongs to no part. `continued_scanning` only means the juice was added; to check that it was added while the towel problem was still open, compare the order of `issue_deferred`, `scan_result` and `issue_resolved` events.
 
 Outcomes: `success`; `partial` (some progress criterion met); `failure`; `abandoned`; `unfinished` (session ended mid-task; duration is null); `not_started`.
 
-A **participant error** is recorded only when an observable action contradicts a task's `intended` quantities (`item_not_in_task`, `quantity_above_intended`, `unintended_removal`; choosing "Keep both" in T2 counts) or an input rule (`invalid_quantity`, `over_limit`, `invalid_code`). It is recorded even if the participant later cancels. Practice mode has no task errors.
+A **participant error** is recorded only when an observable action contradicts a scenario's `intended` quantities (`item_not_in_task`, `quantity_above_intended`, `unintended_removal`; choosing "Keep both" in S1 counts) or an input rule (`invalid_quantity`, `over_limit`, `invalid_code`). It is recorded even if the participant later cancels. Practice mode has no task errors.
 
 ## Event dictionary
 
@@ -184,7 +191,7 @@ Every event has `seq` (from 1), `tMs` (monotonic, from session start), `type`, `
 | `session_started` / `session_ended` | `mode`, `condition`, `taskOrder` / `endReason`, `status` |
 | `session_resumed` | `offlineGapMs` (null if unknown) |
 | `tour_finished` | `result` (`completed`, `skipped`), `stepsViewed`. Its `tMs` is the time spent from Start, since the tips come first. |
-| `task_started` / `task_ended` | `seeded` / `outcome`, `reason`, `predicatePassed`, `criteria`, `firstSatisfiedMs`, `censored` |
+| `task_started` / `task_ended` | `seeded` / `outcome`, `reason`, `predicatePassed`, `criteria`, `parts`, `firstSatisfiedMs`, `censored` |
 | `task_abandoned` | `reasonCode` |
 | `transaction_reset` | `reasonCode` (`task_boundary`, `checkout_complete`), `lineCount`, `discardedIssueIds` |
 | `screen_changed` | `from`, `to` |
@@ -228,15 +235,15 @@ python tools/decode_export.py response1.txt response2.txt -o decoded
 
 The script also accepts plain session JSON, which is what a browser without `CompressionStream` offers, and reports truncated or altered text as an error. The log is frozen at session end, so repeated exports are identical in the same browser.
 
-[docs/sample-export.json](docs/sample-export.json) is a complete six-task export produced by the automated browser test. Its delays were shortened and a script did the clicking, so **its timings are meaningless**; use it to check structure and parsing.
+[docs/sample-export.json](docs/sample-export.json) is a complete three-scenario export produced by the automated browser test. Its delays were shortened and a script did the clicking, so **its timings are meaningless**; use it to check structure and parsing.
 
 Abbreviated shape:
 
 ```json
 {
-  "schemaVersion": "1.1",
-  "prototypeVersion": "1.2.1",
-  "scenarioVersion": "1.1",
+  "schemaVersion": "1.2",
+  "prototypeVersion": "1.3.0",
+  "scenarioVersion": "2.0",
   "sessionId": "random-uuid",
   "condition": "redesign",
   "mode": "study",
@@ -245,8 +252,10 @@ Abbreviated shape:
   "durationMs": 18420,
   "resumes": 0,
   "offlineGapMs": 0,
-  "taskOrder": ["T1"],
-  "tasks": [{"taskId": "T1", "outcome": "success", "durationMs": 18420, "censoredAtMs": null}],
+  "taskOrder": ["S2"],
+  "tasks": [{"taskId": "S2", "outcome": "success", "durationMs": 18420, "censoredAtMs": null,
+    "parts": {"barcode_recovery": {"passed": true, "firstSatisfiedAfterMs": 9800},
+      "produce_identification": {"passed": true, "firstSatisfiedAfterMs": 18420}}}],
   "summary": {"tasksCompleted": 1, "participantErrors": 0, "scenarioFailures": 0, "unresolvedIssues": 0},
   "events": [{"seq": 1, "tMs": 0, "type": "session_started", "actor": "participant", "taskId": null, "screen": "intro"}]
 }
@@ -279,12 +288,15 @@ Each entry in `tasks[]` also carries its own error, help, assistance, edit, repe
 
 - `hiddenDurationMs`: measured hidden time inside the task. It is included in `durationMs`.
 - `firstSatisfiedAfterMs`: time from task start until the goal was first met (null if never), even if later undone.
+- `parts`: for each part, `passed` at the end and its own `firstSatisfiedAfterMs`. Times run from the start of the scenario, so they depend on the order the participant chose; they are not the time spent on that part. `parts` is null for a scenario that did not end.
+
+Error, help, assistance and similar counts are per scenario, not per part. Use `events` to split them.
 
 ## Survey integration
 
 1. Optionally set `surveyUrl` in `js/config.js` and rebuild the single file.
 2. In the survey, add these instructions: *"Complete the tasks, end the session, then paste the session JSON below (or upload the file). Then answer the remaining questions."*
-3. **Prefer a file upload question.** For a text field, copied responses are compressed: a six-task automated run was about 7,700 characters (46,000 uncompressed), and one hand-run 355-event session would be about 10,000. Longer sessions are larger. Check your platform's limit and never truncate: a cut-off response cannot be decoded.
+3. **Prefer a file upload question.** For a text field, copied responses are compressed: a three-scenario automated run was about 7,100 characters (41,000 uncompressed), and one hand-run 355-event session would be about 10,000. Longer sessions are larger. Check your platform's limit and never truncate: a cut-off response cannot be decoded.
 4. Ask participants for the session ID shown on the results page if you need to match a pasted log to a file.
 5. Pilot the full handoff with a long session before deployment.
 
@@ -329,12 +341,12 @@ python tests/e2e.py                # real clicks, taps and keys on both builds
 python tools/build_standalone.py --check
 ```
 
-### Last run: 25 November 2026, Windows 11, headless Chrome
+### Last run: 29 November 2026, Windows 11, headless Chrome
 
 | Suite | Result |
 |---|---|
-| Logic (`tests/tests.js`) | 52 of 52 passed |
-| Browser (`tests/e2e.py`) | 135 of 135 passed |
+| Logic (`tests/tests.js`) | 53 of 53 passed |
+| Browser (`tests/e2e.py`) | 137 of 137 passed |
 
 | Acceptance criterion | Covered by |
 |---|---|
@@ -362,10 +374,10 @@ The logic suite also runs 150 random action sequences, checking state invariants
 
 - [ ] Open both builds by double-click in Chrome, Edge, Firefox and Safari.
 - [ ] Load the hosted GitHub Pages copy.
-- [ ] Run all six tasks on the actual touchscreen or tablet in landscape.
+- [ ] Run all three scenarios on the actual touchscreen or tablet in landscape.
 - [ ] Finger-operate the steppers, trash, keypad and list scrolling.
 - [ ] Check the first-run tips on the study device, including rotation, and that a new participant can find the Simulation panel afterwards.
-- [ ] Complete T1 and T3 with keyboard only.
+- [ ] Complete S1 with keyboard only.
 - [ ] Use a screen reader (NVDA or VoiceOver): headings, row controls, banners, Needs attention, dialogs.
 - [ ] Zoom to 200% and check nothing becomes unreachable.
 - [ ] Copy the JSON with the real clipboard, paste it into the real survey field, export the response and decode it.
@@ -380,16 +392,18 @@ The logic suite also runs 150 random action sequences, checking state invariants
 
 - Verified only in headless Chrome on Windows.
 - Pasted (compressed) responses must be decoded before reading.
-- Only T6 fails when a problem is resolved as the wrong item. T4 still succeeds if the participant later adds the right item; check `wrongIdentifications`.
-- Data from `prototypeVersion` 1.1.0 and earlier scores T6 differently and lacks the 1.2.0 fields.
+- Only S3 fails when a problem is resolved as the wrong item. S2 still succeeds if the participant later adds the right item; check `wrongIdentifications`.
+- Data from `prototypeVersion` 1.2.1 and earlier uses six tasks (`T1`–`T6`) and has no `parts`. Do not pool its task results with S1–S3. A session saved in the browser by an earlier version cannot be resumed; export it before updating.
+- Combining tasks changed what participants face: S1 and S2 give several goals at once, so participants must remember more, and the S1 wording may prompt them to look for the duplicate eggs.
+- The duplicate prompt appears as soon as S1 starts, before the participant has acted.
 - The tips cannot be reopened after they are finished or skipped. Session `durationMs` includes time spent on them; task durations do not.
 - Data from `prototypeVersion` 1.0.0 had no tips; do not pool it with later data without noting the difference.
 - Physical actions are buttons. This may itself confuse participants; separate that from interface problems during analysis (the earlier evaluation saw this).
 - On windows narrower than 981 px the simulation panel sits below the kiosk and requires scrolling. Use a wide landscape screen for the study.
-- An associate identifies items from scenario ground truth. For a help issue the participant opened with no associated item, assistance clears it without adding anything (except produce in T5).
+- An associate identifies items from scenario ground truth. For a help issue the participant opened with no associated item, assistance clears it without adding anything (except produce in S2).
 - If a participant identifies an unreadable item as the wrong product, the kiosk accepts it; a real weight check might not.
-- "Keep both" remains the highlighted button on the double-scan screen, as in the reference. This could bias T2.
-- T6 wording tells participants the order of events ("add the juice before you sort it out"), which may hint at setting the problem aside.
+- "Keep both" remains the highlighted button on the double-scan screen, as in the reference. This could bias S1.
+- S3 wording tells participants the order of events ("add the juice before you sort it out"), which may hint at setting the problem aside.
 - Task outcomes are scored when the participant says they are done, or at payment. `firstSatisfiedMs` records when the goal was first met.
 - Some browsers pause the monotonic clock during device sleep.
 - Browsers may share `localStorage` between local files, and may clear it on their own.

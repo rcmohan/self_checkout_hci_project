@@ -851,10 +851,14 @@
       record.outcome = outcome;
       record.predicate = result;
       record.endMs = ctx.now();
+      var parts = {};
+      Object.keys(result.parts).forEach(function (name) {
+        parts[name] = { passed: result.parts[name], firstSatisfiedMs: (record.partsMs || {})[name] };
+      });
       emit('task_ended', {
         actor: 'system', taskId: taskId,
         details: { outcome: outcome, reason: reason, predicatePassed: result.passed, criteria: result.criteria,
-          firstSatisfiedMs: record.firstSatisfiedMs, censored: outcome === 'unfinished' || undefined }
+          parts: parts, firstSatisfiedMs: record.firstSatisfiedMs, censored: outcome === 'unfinished' || undefined }
       });
       s.tasks.activeId = null;
     }
@@ -1308,11 +1312,17 @@
         emit('help_closed', { taskId: previous.tasks.activeId, issueId: previous.ui.params.issueId,
           details: { context: prior ? prior.type : (previous.ui.params.context || 'general') } });
       }
-      /* Remember the first moment the active task's predicate became true. */
+      /* Remember the first moment the active task, and each of its parts, was met. */
       if (s.tasks.activeId) {
         var record = s.tasks.records[s.tasks.index];
-        if (record && record.firstSatisfiedMs === undefined &&
-            scenario.evaluate(record.taskId, s).passed) record.firstSatisfiedMs = ctx.now();
+        if (record) {
+          var met = scenario.evaluate(record.taskId, s);
+          if (record.firstSatisfiedMs === undefined && met.passed) record.firstSatisfiedMs = ctx.now();
+          record.partsMs = record.partsMs || {};
+          Object.keys(met.parts).forEach(function (name) {
+            if (record.partsMs[name] === undefined && met.parts[name]) record.partsMs[name] = ctx.now();
+          });
+        }
       }
       return out;
     }

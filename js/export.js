@@ -116,6 +116,18 @@
       /* A goal first met by the final payment has no earlier timestamp. */
       var metAt = ended ? ended.details.firstSatisfiedMs : undefined;
       if (metAt === undefined && ended && ended.details.predicatePassed) metAt = ended.tMs;
+      /* As above, a part first met by the final payment has no earlier timestamp. */
+      var parts = null;
+      if (ended) {
+        parts = {};
+        Object.keys(ended.details.parts).forEach(function (name) {
+          var part = ended.details.parts[name];
+          var at = part.firstSatisfiedMs;
+          if (at === undefined && part.passed) at = ended.tMs;
+          parts[name] = { passed: part.passed,
+            firstSatisfiedAfterMs: at === undefined ? null : at - started.tMs };
+        });
+      }
       return {
         taskId: id,
         outcome: ended ? ended.details.outcome : (started ? 'unfinished' : 'not_started'),
@@ -128,6 +140,7 @@
         }) : false,
         predicatePassed: ended ? ended.details.predicatePassed : null,
         criteria: ended ? ended.details.criteria : null,
+        parts: parts,
         participantErrors: m.participantErrors,
         scenarioFailures: m.scenarioFailures,
         helpOpens: m.helpOpens,

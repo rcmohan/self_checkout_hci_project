@@ -46,7 +46,7 @@
     /* Only an explicit resume claims an existing checkpoint. */
     function checkpoint(claim) {
       if (!log) return;
-      store.write({ v: 1, owner: owner, savedAt: wallNow(), actionCounter: actionCounter,
+      store.write({ v: 2, owner: owner, savedAt: wallNow(), actionCounter: actionCounter,
         state: state, log: log.snapshot() }, claim);
     }
 
