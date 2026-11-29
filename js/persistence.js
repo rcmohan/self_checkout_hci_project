@@ -24,7 +24,7 @@
         var raw = storage.getItem(KEY);
         if (!raw) return null;
         var data = JSON.parse(raw);
-        if (!data || data.v !== 1 || !data.log || !data.state) return null;
+        if (!data || data.v !== 2 || !data.log || !data.state) return null;
         return data;
       } catch (err) {
         problem = 'read_failed';

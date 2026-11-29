@@ -1,5 +1,6 @@
 /* Scenario engine: task success predicates and constraint checks. Predicates
- * look only at transaction state, so they do not depend on the path taken. */
+ * look only at transaction state, so they do not depend on the path taken.
+ * Each scenario is scored as a whole and by its parts. */
 (function (SCO) {
   'use strict';
 
@@ -33,44 +34,33 @@
   }
 
   var predicates = {
-    T1: function (s) {
+    S1: function (s) {
       return {
-        correct_quantity: quantityOf(s, 'soup') === 3,
-        verified: linesFor(s, 'soup').length > 0 && verified(s, 'soup'),
-        no_open_issue: noOpenIssueFor(s, 'soup')
+        soup_quantity_correct: quantityOf(s, 'soup') === 3,
+        soup_verified: linesFor(s, 'soup').length > 0 && verified(s, 'soup'),
+        soup_no_open_issue: noOpenIssueFor(s, 'soup'),
+        eggs_quantity_correct: quantityOf(s, 'eggs') === 1,
+        eggs_verified: verified(s, 'eggs'),
+        duplicate_cleared: noOpenType(s, 'possible_duplicate') && noOpenIssueFor(s, 'eggs'),
+        milk_removed: quantityOf(s, 'milk') === 0,
+        milk_removal_verified: noOpenIssueFor(s, 'milk') &&
+          !s.requests.some(function (r) { return r.sku === 'milk'; }),
+        other_items_kept: ['bread', 'juice', 'cereal'].every(function (sku) { return quantityOf(s, sku) === 1; })
       };
     },
-    T2: function (s) {
+    S2: function (s) {
+      var apples = linesFor(s, 'gala_apples');
       return {
-        intended_quantity: quantityOf(s, 'eggs') === 1,
-        verified: verified(s, 'eggs'),
-        issue_cleared: noOpenType(s, 'possible_duplicate') && noOpenIssueFor(s, 'eggs')
+        cereal_identified: quantityOf(s, 'cereal') === 1,
+        cereal_verified: linesFor(s, 'cereal').length > 0 && verified(s, 'cereal'),
+        scan_problem_cleared: noOpenType(s, 'unreadable_barcode'),
+        apples_identified: apples.length === 1,
+        apples_weighed: apples.length === 1 && apples[0].weight > 0,
+        apples_verified: apples.length === 1 && verified(s, 'gala_apples'),
+        produce_problem_cleared: noOpenType(s, 'produce_identification')
       };
     },
-    T3: function (s) {
-      return {
-        line_removed: quantityOf(s, 'milk') === 0,
-        verification_complete: noOpenIssueFor(s, 'milk') &&
-          !s.requests.some(function (r) { return r.sku === 'milk'; })
-      };
-    },
-    T4: function (s) {
-      return {
-        item_identified: quantityOf(s, 'cereal') === 1,
-        verified: linesFor(s, 'cereal').length > 0 && verified(s, 'cereal'),
-        recovery_complete: noOpenType(s, 'unreadable_barcode')
-      };
-    },
-    T5: function (s) {
-      var lines = linesFor(s, 'gala_apples');
-      return {
-        correct_produce: lines.length === 1,
-        weight_committed: lines.length === 1 && lines[0].weight > 0,
-        verified: lines.length === 1 && verified(s, 'gala_apples'),
-        no_open_issue: noOpenType(s, 'produce_identification')
-      };
-    },
-    T6: function (s) {
+    S3: function (s) {
       /* After payment the order is the receipt snapshot held in state.lines. */
       var original = s.issues.filter(function (i) { return i.simItem === 'paper_towels'; });
       return {
@@ -84,25 +74,44 @@
     }
   };
 
+  /* The criteria that make up each part of a scenario. `other_items_kept`
+   * belongs to no part: it is true at the start and only guards the whole. */
+  var partCriteria = {
+    S1: {
+      quantity_adjustment: ['soup_quantity_correct', 'soup_verified', 'soup_no_open_issue'],
+      duplicate_correction: ['eggs_quantity_correct', 'eggs_verified', 'duplicate_cleared'],
+      item_removal: ['milk_removed', 'milk_removal_verified']
+    },
+    S2: {
+      barcode_recovery: ['cereal_identified', 'cereal_verified', 'scan_problem_cleared'],
+      produce_identification: ['apples_identified', 'apples_weighed', 'apples_verified', 'produce_problem_cleared']
+    },
+    S3: {
+      continued_scanning: ['other_item_committed'],
+      issue_resolution: ['original_issue_resolved'],
+      payment: ['checkout_completed']
+    }
+  };
+
   function evaluate(taskId, state) {
     var fn = predicates[taskId];
-    if (!fn) return { passed: false, criteria: {} };
+    if (!fn) return { passed: false, criteria: {}, parts: {} };
     var criteria = fn(state);
-    return {
-      passed: Object.keys(criteria).every(function (k) { return criteria[k]; }),
-      criteria: criteria
-    };
+    var holds = function (k) { return criteria[k]; };
+    var parts = {};
+    Object.keys(partCriteria[taskId]).forEach(function (name) {
+      parts[name] = partCriteria[taskId][name].every(holds);
+    });
+    return { passed: Object.keys(criteria).every(holds), criteria: criteria, parts: parts };
   }
 
   /* Outcome when the participant says they are done. "partial" means at least
-   * one criterion that reflects progress toward the goal is met. */
+   * one criterion that reflects progress toward the goal is met. None of these
+   * may be true when the scenario starts. */
   var progressKeys = {
-    T1: ['correct_quantity'],
-    T2: ['intended_quantity'],
-    T3: ['line_removed'],
-    T4: ['item_identified'],
-    T5: ['correct_produce'],
-    T6: ['other_item_committed', 'original_issue_resolved', 'checkout_completed']
+    S1: ['soup_quantity_correct', 'eggs_quantity_correct', 'milk_removed'],
+    S2: ['cereal_identified', 'apples_identified'],
+    S3: ['other_item_committed', 'original_issue_resolved', 'checkout_completed']
   };
 
   function outcomeFor(taskId, result) {

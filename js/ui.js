@@ -730,7 +730,7 @@
           ['study', 'practice'].map(function (mode) {
             return '<label class="choice"><input type="radio" name="mode" value="' + mode + '" data-fk="mode-' + mode + '"' +
               (view.mode === mode ? ' checked' : '') + '><span><b>' + (mode === 'study' ? 'Study tasks' : 'Practice (free exploration)') +
-              '</b><small>' + (mode === 'study' ? app.config.taskOrder.length + ' short shopping tasks.' : 'Try the kiosk without tasks.') + '</small></span></label>';
+              '</b><small>' + (mode === 'study' ? app.config.taskOrder.length + ' shopping tasks.' : 'Try the kiosk without tasks.') + '</small></span></label>';
           }).join('') + '</fieldset>' + local('Start', 'start', { cls: 'btn btn-primary btn-wide' });
       return '<main class="page">' + warningHtml() + '<div class="card sheet"><h1 tabindex="-1" data-heading>Self Checkout prototype study</h1>' +
         '<p>This is a simulation. Nothing is bought, and you will never be asked for card, membership or personal details.</p>' +
@@ -774,7 +774,10 @@
         '<label id="json-label" for="json">' + pasteLabel(data) + '</label>' +
         '<textarea id="json" data-fk="json" readonly spellcheck="false">' + esc(data.paste || '') + '</textarea>' +
         '<p class="muted">The data stays in this browser until you delete it. Copying or downloading does not delete it.</p>' +
-        local('Delete local session / Start new session', 'ask-delete') + '</div></main>';
+        '</div>' +
+        /* Set well apart from Copy and Download so it is not pressed by mistake. */
+        '<div class="reset"><p>Delete the session only after you have submitted your survey response.</p>' +
+        local('Delete local session / Start new session', 'ask-delete', { cls: 'btn-text' }) + '</div></main>';
     }
 
     function studyBar(state) {

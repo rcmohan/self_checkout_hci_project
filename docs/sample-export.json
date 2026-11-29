@@ -1,129 +1,108 @@
 {
-  "schemaVersion": "1.0",
-  "prototypeVersion": "1.1.0",
-  "scenarioVersion": "1.0",
-  "sessionId": "ef05321e-eeb7-4684-b8ba-bf0277cce02e",
+  "schemaVersion": "1.2",
+  "prototypeVersion": "1.3.0",
+  "scenarioVersion": "2.0",
+  "sessionId": "71f17bed-1917-4fdb-9422-ffa8e5a80ce8",
   "condition": "redesign",
   "mode": "study",
   "status": "completed",
   "endReason": "all_tasks_finished",
-  "durationMs": 3045,
+  "durationMs": 2782,
   "resumes": 0,
   "offlineGapMs": 0,
   "taskOrder": [
-    "T1",
-    "T2",
-    "T3",
-    "T4",
-    "T5",
-    "T6"
+    "S1",
+    "S2",
+    "S3"
   ],
   "tasks": [
     {
-      "taskId": "T1",
+      "taskId": "S1",
       "outcome": "success",
-      "durationMs": 510,
+      "durationMs": 724,
       "censoredAtMs": null,
+      "hiddenDurationMs": 0,
+      "firstSatisfiedAfterMs": 713,
       "spansReload": false,
       "predicatePassed": true,
       "criteria": {
-        "correct_quantity": true,
-        "verified": true,
-        "no_open_issue": true
+        "soup_quantity_correct": true,
+        "soup_verified": true,
+        "soup_no_open_issue": true,
+        "eggs_quantity_correct": true,
+        "eggs_verified": true,
+        "duplicate_cleared": true,
+        "milk_removed": true,
+        "milk_removal_verified": true,
+        "other_items_kept": true
       },
-      "participantErrors": 0,
-      "scenarioFailures": 0,
-      "helpOpens": 0,
-      "assistanceRequests": 0,
-      "quantityEdits": 1,
-      "repeatedScans": 0,
-      "blockedPayments": 0
-    },
-    {
-      "taskId": "T2",
-      "outcome": "success",
-      "durationMs": 145,
-      "censoredAtMs": null,
-      "spansReload": false,
-      "predicatePassed": true,
-      "criteria": {
-        "intended_quantity": true,
-        "verified": true,
-        "issue_cleared": true
-      },
-      "participantErrors": 0,
-      "scenarioFailures": 1,
-      "helpOpens": 0,
-      "assistanceRequests": 0,
-      "quantityEdits": 1,
-      "repeatedScans": 0,
-      "blockedPayments": 0
-    },
-    {
-      "taskId": "T3",
-      "outcome": "success",
-      "durationMs": 246,
-      "censoredAtMs": null,
-      "spansReload": false,
-      "predicatePassed": true,
-      "criteria": {
-        "line_removed": true,
-        "verification_complete": true
-      },
-      "participantErrors": 0,
-      "scenarioFailures": 0,
-      "helpOpens": 0,
-      "assistanceRequests": 0,
-      "quantityEdits": 0,
-      "repeatedScans": 0,
-      "blockedPayments": 0
-    },
-    {
-      "taskId": "T4",
-      "outcome": "success",
-      "durationMs": 434,
-      "censoredAtMs": null,
-      "spansReload": false,
-      "predicatePassed": true,
-      "criteria": {
-        "item_identified": true,
-        "verified": true,
-        "recovery_complete": true
+      "parts": {
+        "quantity_adjustment": {
+          "passed": true,
+          "firstSatisfiedAfterMs": 526
+        },
+        "duplicate_correction": {
+          "passed": true,
+          "firstSatisfiedAfterMs": 134
+        },
+        "item_removal": {
+          "passed": true,
+          "firstSatisfiedAfterMs": 713
+        }
       },
       "participantErrors": 0,
       "scenarioFailures": 1,
       "helpOpens": 0,
       "assistanceRequests": 0,
-      "quantityEdits": 0,
+      "quantityEdits": 2,
       "repeatedScans": 0,
-      "blockedPayments": 0
+      "blockedPayments": 0,
+      "wrongIdentifications": 0
     },
     {
-      "taskId": "T5",
+      "taskId": "S2",
       "outcome": "success",
-      "durationMs": 386,
+      "durationMs": 844,
       "censoredAtMs": null,
+      "hiddenDurationMs": 0,
+      "firstSatisfiedAfterMs": 835,
       "spansReload": false,
       "predicatePassed": true,
       "criteria": {
-        "correct_produce": true,
-        "weight_committed": true,
-        "verified": true,
-        "no_open_issue": true
+        "cereal_identified": true,
+        "cereal_verified": true,
+        "scan_problem_cleared": true,
+        "apples_identified": true,
+        "apples_weighed": true,
+        "apples_verified": true,
+        "produce_problem_cleared": true
+      },
+      "parts": {
+        "barcode_recovery": {
+          "passed": true,
+          "firstSatisfiedAfterMs": 479
+        },
+        "produce_identification": {
+          "passed": true,
+          "firstSatisfiedAfterMs": 835
+        }
       },
       "participantErrors": 0,
-      "scenarioFailures": 0,
+      "scenarioFailures": 1,
       "helpOpens": 0,
       "assistanceRequests": 0,
       "quantityEdits": 0,
       "repeatedScans": 0,
-      "blockedPayments": 0
+      "blockedPayments": 0,
+      "wrongIdentifications": 0
     },
     {
-      "taskId": "T6",
+      "taskId": "S3",
       "outcome": "success",
-      "durationMs": 912,
+      "durationMs": 928,
       "censoredAtMs": null,
+      "hiddenDurationMs": 0,
+      "firstSatisfiedAfterMs": 928,
       "spansReload": false,
       "predicatePassed": true,
       "criteria": {
@@ -131,18 +110,33 @@
         "original_issue_resolved": true,
         "checkout_completed": true
       },
+      "parts": {
+        "continued_scanning": {
+          "passed": true,
+          "firstSatisfiedAfterMs": 150
+        },
+        "issue_resolution": {
+          "passed": true,
+          "firstSatisfiedAfterMs": 568
+        },
+        "payment": {
+          "passed": true,
+          "firstSatisfiedAfterMs": 928
+        }
+      },
       "participantErrors": 0,
       "scenarioFailures": 1,
       "helpOpens": 1,
       "assistanceRequests": 1,
       "quantityEdits": 0,
       "repeatedScans": 0,
-      "blockedPayments": 1
+      "blockedPayments": 1,
+      "wrongIdentifications": 0
     }
   ],
   "summary": {
-    "tasksTotal": 6,
-    "tasksCompleted": 6,
+    "tasksTotal": 3,
+    "tasksCompleted": 3,
     "tasksPartial": 0,
     "tasksFailed": 0,
     "tasksAbandoned": 0,
@@ -174,73 +168,76 @@
     "paymentAttempts": 2,
     "blockedPayments": 1,
     "checkoutsCompleted": 1,
+    "wrongIdentifications": 0,
     "rejectedActions": 1,
     "hiddenIntervals": 0,
     "hiddenDurationMs": 0,
     "hiddenIntervalUnfinished": false,
+    "hiddenIntervalsInterruptedByReload": 0,
     "unresolvedIssues": 0,
     "issues": [
       {
         "issueId": "I1",
-        "type": "quantity_change",
-        "taskId": "T1",
-        "openedMs": 521,
-        "closedMs": 651,
-        "durationMs": 130,
+        "type": "possible_duplicate",
+        "taskId": "S1",
+        "openedMs": 138,
+        "closedMs": 272,
+        "durationMs": 134,
         "finalStatus": "resolved",
         "resolutionMethod": "verified"
       },
       {
         "issueId": "I2",
-        "type": "possible_duplicate",
-        "taskId": "T2",
-        "openedMs": 697,
-        "closedMs": 827,
-        "durationMs": 130,
+        "type": "quantity_change",
+        "taskId": "S1",
+        "openedMs": 539,
+        "closedMs": 664,
+        "durationMs": 125,
         "finalStatus": "resolved",
         "resolutionMethod": "verified"
       },
       {
         "issueId": "I3",
         "type": "removal_pending",
-        "taskId": "T3",
-        "openedMs": 971,
-        "closedMs": 1111,
-        "durationMs": 140,
+        "taskId": "S1",
+        "openedMs": 723,
+        "closedMs": 851,
+        "durationMs": 128,
         "finalStatus": "resolved",
         "resolutionMethod": "verified"
       },
       {
         "issueId": "I4",
         "type": "unreadable_barcode",
-        "taskId": "T4",
-        "openedMs": 1200,
-        "closedMs": 1471,
-        "durationMs": 271,
+        "taskId": "S2",
+        "openedMs": 944,
+        "closedMs": 1254,
+        "durationMs": 310,
         "finalStatus": "resolved",
-        "resolutionMethod": "manual_entry"
+        "resolutionMethod": "manual_entry",
+        "physicalItem": "cereal",
+        "resolvedSku": "cereal",
+        "identificationMatch": true
       },
       {
         "issueId": "I5",
         "type": "unreadable_barcode",
-        "taskId": "T6",
-        "openedMs": 2132,
-        "closedMs": 2608,
-        "durationMs": 476,
+        "taskId": "S3",
+        "openedMs": 1853,
+        "closedMs": 2347,
+        "durationMs": 494,
         "finalStatus": "resolved",
-        "resolutionMethod": "assistance"
+        "resolutionMethod": "assistance",
+        "physicalItem": "paper_towels",
+        "resolvedSku": "paper_towels",
+        "identificationMatch": true
       }
     ],
     "screenTrajectory": [
       "task_ready",
-      "welcome",
-      "checkout",
-      "qty_editor",
-      "checkout",
-      "task_ready",
       "help",
       "checkout",
-      "task_ready",
+      "qty_editor",
       "checkout",
       "removal_confirm",
       "checkout",
@@ -248,8 +245,6 @@
       "checkout",
       "help",
       "manual_entry",
-      "checkout",
-      "task_ready",
       "checkout",
       "lookup",
       "weigh",
@@ -272,17 +267,12 @@
     "actionTrajectory": [
       "tour.finish",
       "task.start",
-      "kiosk.start",
+      "help.choose",
       "scan.item",
       "physical.confirm",
       "qty.open",
       "qty.submit",
       "physical.confirm",
-      "task.done",
-      "task.start",
-      "help.choose",
-      "task.done",
-      "task.start",
       "remove.open",
       "remove.confirm",
       "physical.confirm",
@@ -292,8 +282,6 @@
       "help.choose",
       "manual.submit",
       "physical.confirm",
-      "task.done",
-      "task.start",
       "lookup.open",
       "lookup.search",
       "lookup.select",
@@ -333,12 +321,9 @@
         "mode": "study",
         "condition": "redesign",
         "taskOrder": [
-          "T1",
-          "T2",
-          "T3",
-          "T4",
-          "T5",
-          "T6"
+          "S1",
+          "S2",
+          "S3"
         ]
       }
     },
@@ -357,7 +342,7 @@
     },
     {
       "seq": 3,
-      "tMs": 106,
+      "tMs": 98,
       "type": "action_attempted",
       "actor": "participant",
       "taskId": null,
@@ -369,7 +354,7 @@
     },
     {
       "seq": 4,
-      "tMs": 106,
+      "tMs": 98,
       "type": "tour_finished",
       "actor": "participant",
       "taskId": null,
@@ -382,7 +367,7 @@
     },
     {
       "seq": 5,
-      "tMs": 106,
+      "tMs": 98,
       "type": "action_result",
       "actor": "system",
       "taskId": null,
@@ -395,7 +380,7 @@
     },
     {
       "seq": 6,
-      "tMs": 149,
+      "tMs": 138,
       "type": "action_attempted",
       "actor": "participant",
       "taskId": null,
@@ -407,10 +392,10 @@
     },
     {
       "seq": 7,
-      "tMs": 150,
+      "tMs": 138,
       "type": "transaction_reset",
       "actor": "system",
-      "taskId": "T1",
+      "taskId": "S1",
       "screen": "task_ready",
       "actionId": "A3",
       "details": {
@@ -421,36 +406,92 @@
     },
     {
       "seq": 8,
-      "tMs": 150,
+      "tMs": 138,
       "type": "task_started",
       "actor": "participant",
-      "taskId": "T1",
-      "screen": "welcome",
+      "taskId": "S1",
+      "screen": "checkout",
       "actionId": "A3",
       "details": {
-        "seeded": []
+        "seeded": [
+          {
+            "sku": "milk",
+            "qty": 1,
+            "lineId": "L1"
+          },
+          {
+            "sku": "bread",
+            "qty": 1,
+            "lineId": "L2"
+          },
+          {
+            "sku": "juice",
+            "qty": 1,
+            "lineId": "L3"
+          },
+          {
+            "sku": "cereal",
+            "qty": 1,
+            "lineId": "L4"
+          },
+          {
+            "sku": "eggs",
+            "qty": 1,
+            "lineId": "L5"
+          }
+        ]
       }
     },
     {
       "seq": 9,
-      "tMs": 150,
-      "type": "screen_changed",
-      "actor": "participant",
-      "taskId": "T1",
-      "screen": "welcome",
+      "tMs": 138,
+      "type": "issue_opened",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "checkout",
       "actionId": "A3",
+      "lineId": "L5",
+      "issueId": "I1",
+      "sku": "eggs",
       "details": {
-        "from": "task_ready",
-        "to": "welcome"
+        "issueType": "possible_duplicate",
+        "errorCategory": "injected_scenario"
       }
     },
     {
       "seq": 10,
-      "tMs": 150,
+      "tMs": 138,
+      "type": "help_opened",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "help",
+      "actionId": "A3",
+      "issueId": "I1",
+      "details": {
+        "context": "possible_duplicate",
+        "trigger": "automatic"
+      }
+    },
+    {
+      "seq": 11,
+      "tMs": 138,
+      "type": "screen_changed",
+      "actor": "participant",
+      "taskId": "S1",
+      "screen": "help",
+      "actionId": "A3",
+      "details": {
+        "from": "task_ready",
+        "to": "help"
+      }
+    },
+    {
+      "seq": 12,
+      "tMs": 138,
       "type": "action_result",
       "actor": "system",
       "taskId": null,
-      "screen": "welcome",
+      "screen": "help",
       "actionId": "A3",
       "details": {
         "actionName": "task.start",
@@ -458,49 +499,163 @@
       }
     },
     {
-      "seq": 11,
-      "tMs": 189,
+      "seq": 13,
+      "tMs": 185,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T1",
-      "screen": "welcome",
+      "taskId": "S1",
+      "screen": "help",
       "actionId": "A4",
       "details": {
-        "actionName": "kiosk.start"
-      }
-    },
-    {
-      "seq": 12,
-      "tMs": 189,
-      "type": "screen_changed",
-      "actor": "participant",
-      "taskId": "T1",
-      "screen": "checkout",
-      "actionId": "A4",
-      "details": {
-        "from": "welcome",
-        "to": "checkout"
-      }
-    },
-    {
-      "seq": 13,
-      "tMs": 189,
-      "type": "action_result",
-      "actor": "system",
-      "taskId": "T1",
-      "screen": "checkout",
-      "actionId": "A4",
-      "details": {
-        "actionName": "kiosk.start",
-        "outcome": "accepted"
+        "actionName": "help.choose",
+        "target": {
+          "option": "remove_duplicate"
+        }
       }
     },
     {
       "seq": 14,
-      "tMs": 231,
+      "tMs": 186,
+      "type": "help_action_selected",
+      "actor": "participant",
+      "taskId": "S1",
+      "screen": "help",
+      "actionId": "A4",
+      "issueId": "I1",
+      "details": {
+        "context": "possible_duplicate",
+        "optionId": "remove_duplicate"
+      }
+    },
+    {
+      "seq": 15,
+      "tMs": 186,
+      "type": "quantity_requested",
+      "actor": "participant",
+      "taskId": "S1",
+      "screen": "help",
+      "actionId": "A4",
+      "lineId": "L5",
+      "sku": "eggs",
+      "details": {
+        "oldQty": 2,
+        "newQty": 1,
+        "method": "duplicate_prompt",
+        "reason": "duplicate"
+      }
+    },
+    {
+      "seq": 16,
+      "tMs": 186,
+      "type": "verification_requested",
+      "actor": "participant",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A4",
+      "lineId": "L5",
+      "issueId": "I1",
+      "requestId": "R1",
+      "details": {
+        "method": "weight_check",
+        "attempt": 1
+      }
+    },
+    {
+      "seq": 17,
+      "tMs": 186,
+      "type": "help_closed",
+      "actor": "participant",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A4",
+      "issueId": "I1",
+      "details": {
+        "context": "possible_duplicate"
+      }
+    },
+    {
+      "seq": 18,
+      "tMs": 186,
+      "type": "screen_changed",
+      "actor": "participant",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A4",
+      "details": {
+        "from": "help",
+        "to": "checkout"
+      }
+    },
+    {
+      "seq": 19,
+      "tMs": 186,
+      "type": "action_result",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A4",
+      "details": {
+        "actionName": "help.choose",
+        "outcome": "accepted"
+      }
+    },
+    {
+      "seq": 20,
+      "tMs": 272,
+      "type": "verification_result",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A4",
+      "lineId": "L5",
+      "issueId": "I1",
+      "requestId": "R1",
+      "details": {
+        "result": "success",
+        "method": "weight_check",
+        "attempt": 1
+      }
+    },
+    {
+      "seq": 21,
+      "tMs": 272,
+      "type": "quantity_committed",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A4",
+      "lineId": "L5",
+      "requestId": "R1",
+      "sku": "eggs",
+      "details": {
+        "oldQty": 2,
+        "newQty": 1,
+        "method": "duplicate_prompt",
+        "reason": "duplicate"
+      }
+    },
+    {
+      "seq": 22,
+      "tMs": 272,
+      "type": "issue_resolved",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A4",
+      "lineId": "L5",
+      "issueId": "I1",
+      "details": {
+        "issueType": "possible_duplicate",
+        "finalStatus": "resolved",
+        "resolutionMethod": "verified"
+      }
+    },
+    {
+      "seq": 23,
+      "tMs": 305,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T1",
+      "taskId": "S1",
       "screen": "checkout",
       "actionId": "A5",
       "details": {
@@ -511,11 +666,11 @@
       }
     },
     {
-      "seq": 15,
-      "tMs": 231,
+      "seq": 24,
+      "tMs": 305,
       "type": "scan_attempted",
       "actor": "participant",
-      "taskId": "T1",
+      "taskId": "S1",
       "screen": "checkout",
       "actionId": "A5",
       "details": {
@@ -524,14 +679,14 @@
       }
     },
     {
-      "seq": 16,
-      "tMs": 231,
+      "seq": 25,
+      "tMs": 305,
       "type": "scan_result",
       "actor": "system",
-      "taskId": "T1",
+      "taskId": "S1",
       "screen": "checkout",
       "actionId": "A5",
-      "lineId": "L1",
+      "lineId": "L6",
       "sku": "soup",
       "details": {
         "result": "success",
@@ -541,11 +696,11 @@
       }
     },
     {
-      "seq": 17,
-      "tMs": 231,
+      "seq": 26,
+      "tMs": 305,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T1",
+      "taskId": "S1",
       "screen": "checkout",
       "actionId": "A5",
       "details": {
@@ -554,185 +709,13 @@
       }
     },
     {
-      "seq": 18,
-      "tMs": 284,
-      "type": "action_attempted",
-      "actor": "participant",
-      "taskId": "T1",
-      "screen": "checkout",
-      "actionId": "A6",
-      "details": {
-        "actionName": "physical.confirm",
-        "target": {
-          "requestId": "R1"
-        }
-      }
-    },
-    {
-      "seq": 19,
-      "tMs": 284,
-      "type": "verification_requested",
-      "actor": "participant",
-      "taskId": "T1",
-      "screen": "checkout",
-      "actionId": "A6",
-      "lineId": "L1",
-      "requestId": "R1",
-      "details": {
-        "method": "bag_scale",
-        "attempt": 1
-      }
-    },
-    {
-      "seq": 20,
-      "tMs": 284,
-      "type": "action_result",
-      "actor": "system",
-      "taskId": "T1",
-      "screen": "checkout",
-      "actionId": "A6",
-      "details": {
-        "actionName": "physical.confirm",
-        "outcome": "accepted"
-      }
-    },
-    {
-      "seq": 21,
-      "tMs": 369,
-      "type": "verification_result",
-      "actor": "system",
-      "taskId": "T1",
-      "screen": "checkout",
-      "actionId": "A6",
-      "lineId": "L1",
-      "requestId": "R1",
-      "details": {
-        "result": "success",
-        "method": "bag_scale",
-        "attempt": 1
-      }
-    },
-    {
-      "seq": 22,
-      "tMs": 423,
-      "type": "action_attempted",
-      "actor": "participant",
-      "taskId": "T1",
-      "screen": "checkout",
-      "actionId": "A7",
-      "details": {
-        "actionName": "qty.open",
-        "target": {
-          "lineId": "L1"
-        }
-      }
-    },
-    {
-      "seq": 23,
-      "tMs": 423,
-      "type": "screen_changed",
-      "actor": "participant",
-      "taskId": "T1",
-      "screen": "qty_editor",
-      "actionId": "A7",
-      "details": {
-        "from": "checkout",
-        "to": "qty_editor"
-      }
-    },
-    {
-      "seq": 24,
-      "tMs": 423,
-      "type": "action_result",
-      "actor": "system",
-      "taskId": "T1",
-      "screen": "qty_editor",
-      "actionId": "A7",
-      "details": {
-        "actionName": "qty.open",
-        "outcome": "accepted"
-      }
-    },
-    {
-      "seq": 25,
-      "tMs": 521,
-      "type": "action_attempted",
-      "actor": "participant",
-      "taskId": "T1",
-      "screen": "qty_editor",
-      "actionId": "A8",
-      "details": {
-        "actionName": "qty.submit",
-        "target": {
-          "lineId": "L1"
-        }
-      }
-    },
-    {
-      "seq": 26,
-      "tMs": 521,
-      "type": "quantity_requested",
-      "actor": "participant",
-      "taskId": "T1",
-      "screen": "qty_editor",
-      "actionId": "A8",
-      "lineId": "L1",
-      "sku": "soup",
-      "details": {
-        "oldQty": 1,
-        "newQty": 3,
-        "method": "direct_edit"
-      }
-    },
-    {
       "seq": 27,
-      "tMs": 521,
-      "type": "issue_opened",
-      "actor": "system",
-      "taskId": "T1",
-      "screen": "qty_editor",
-      "actionId": "A8",
-      "lineId": "L1",
-      "issueId": "I1",
-      "sku": "soup",
-      "details": {
-        "issueType": "quantity_change"
-      }
-    },
-    {
-      "seq": 28,
-      "tMs": 521,
-      "type": "screen_changed",
-      "actor": "participant",
-      "taskId": "T1",
-      "screen": "checkout",
-      "actionId": "A8",
-      "details": {
-        "from": "qty_editor",
-        "to": "checkout"
-      }
-    },
-    {
-      "seq": 29,
-      "tMs": 521,
-      "type": "action_result",
-      "actor": "system",
-      "taskId": "T1",
-      "screen": "checkout",
-      "actionId": "A8",
-      "details": {
-        "actionName": "qty.submit",
-        "outcome": "accepted"
-      }
-    },
-    {
-      "seq": 30,
-      "tMs": 567,
+      "tMs": 347,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T1",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A9",
+      "actionId": "A6",
       "details": {
         "actionName": "physical.confirm",
         "target": {
@@ -741,15 +724,14 @@
       }
     },
     {
-      "seq": 31,
-      "tMs": 568,
+      "seq": 28,
+      "tMs": 347,
       "type": "verification_requested",
       "actor": "participant",
-      "taskId": "T1",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A9",
-      "lineId": "L1",
-      "issueId": "I1",
+      "actionId": "A6",
+      "lineId": "L6",
       "requestId": "R2",
       "details": {
         "method": "bag_scale",
@@ -757,28 +739,27 @@
       }
     },
     {
-      "seq": 32,
-      "tMs": 568,
+      "seq": 29,
+      "tMs": 347,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T1",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A9",
+      "actionId": "A6",
       "details": {
         "actionName": "physical.confirm",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 33,
-      "tMs": 651,
+      "seq": 30,
+      "tMs": 428,
       "type": "verification_result",
       "actor": "system",
-      "taskId": "T1",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A9",
-      "lineId": "L1",
-      "issueId": "I1",
+      "actionId": "A6",
+      "lineId": "L6",
       "requestId": "R2",
       "details": {
         "result": "success",
@@ -787,15 +768,70 @@
       }
     },
     {
-      "seq": 34,
-      "tMs": 651,
-      "type": "quantity_committed",
-      "actor": "system",
-      "taskId": "T1",
+      "seq": 31,
+      "tMs": 439,
+      "type": "action_attempted",
+      "actor": "participant",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A9",
-      "lineId": "L1",
-      "requestId": "R2",
+      "actionId": "A7",
+      "details": {
+        "actionName": "qty.open",
+        "target": {
+          "lineId": "L6"
+        }
+      }
+    },
+    {
+      "seq": 32,
+      "tMs": 439,
+      "type": "screen_changed",
+      "actor": "participant",
+      "taskId": "S1",
+      "screen": "qty_editor",
+      "actionId": "A7",
+      "details": {
+        "from": "checkout",
+        "to": "qty_editor"
+      }
+    },
+    {
+      "seq": 33,
+      "tMs": 439,
+      "type": "action_result",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "qty_editor",
+      "actionId": "A7",
+      "details": {
+        "actionName": "qty.open",
+        "outcome": "accepted"
+      }
+    },
+    {
+      "seq": 34,
+      "tMs": 538,
+      "type": "action_attempted",
+      "actor": "participant",
+      "taskId": "S1",
+      "screen": "qty_editor",
+      "actionId": "A8",
+      "details": {
+        "actionName": "qty.submit",
+        "target": {
+          "lineId": "L6"
+        }
+      }
+    },
+    {
+      "seq": 35,
+      "tMs": 539,
+      "type": "quantity_requested",
+      "actor": "participant",
+      "taskId": "S1",
+      "screen": "qty_editor",
+      "actionId": "A8",
+      "lineId": "L6",
       "sku": "soup",
       "details": {
         "oldQty": 1,
@@ -804,15 +840,134 @@
       }
     },
     {
-      "seq": 35,
-      "tMs": 651,
-      "type": "issue_resolved",
+      "seq": 36,
+      "tMs": 539,
+      "type": "issue_opened",
       "actor": "system",
-      "taskId": "T1",
+      "taskId": "S1",
+      "screen": "qty_editor",
+      "actionId": "A8",
+      "lineId": "L6",
+      "issueId": "I2",
+      "sku": "soup",
+      "details": {
+        "issueType": "quantity_change"
+      }
+    },
+    {
+      "seq": 37,
+      "tMs": 539,
+      "type": "screen_changed",
+      "actor": "participant",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A8",
+      "details": {
+        "from": "qty_editor",
+        "to": "checkout"
+      }
+    },
+    {
+      "seq": 38,
+      "tMs": 539,
+      "type": "action_result",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A8",
+      "details": {
+        "actionName": "qty.submit",
+        "outcome": "accepted"
+      }
+    },
+    {
+      "seq": 39,
+      "tMs": 579,
+      "type": "action_attempted",
+      "actor": "participant",
+      "taskId": "S1",
       "screen": "checkout",
       "actionId": "A9",
-      "lineId": "L1",
-      "issueId": "I1",
+      "details": {
+        "actionName": "physical.confirm",
+        "target": {
+          "requestId": "R3"
+        }
+      }
+    },
+    {
+      "seq": 40,
+      "tMs": 579,
+      "type": "verification_requested",
+      "actor": "participant",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A9",
+      "lineId": "L6",
+      "issueId": "I2",
+      "requestId": "R3",
+      "details": {
+        "method": "bag_scale",
+        "attempt": 1
+      }
+    },
+    {
+      "seq": 41,
+      "tMs": 579,
+      "type": "action_result",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A9",
+      "details": {
+        "actionName": "physical.confirm",
+        "outcome": "accepted"
+      }
+    },
+    {
+      "seq": 42,
+      "tMs": 664,
+      "type": "verification_result",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A9",
+      "lineId": "L6",
+      "issueId": "I2",
+      "requestId": "R3",
+      "details": {
+        "result": "success",
+        "method": "bag_scale",
+        "attempt": 1
+      }
+    },
+    {
+      "seq": 43,
+      "tMs": 664,
+      "type": "quantity_committed",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A9",
+      "lineId": "L6",
+      "requestId": "R3",
+      "sku": "soup",
+      "details": {
+        "oldQty": 1,
+        "newQty": 3,
+        "method": "direct_edit"
+      }
+    },
+    {
+      "seq": 44,
+      "tMs": 664,
+      "type": "issue_resolved",
+      "actor": "system",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A9",
+      "lineId": "L6",
+      "issueId": "I2",
       "details": {
         "issueType": "quantity_change",
         "finalStatus": "resolved",
@@ -820,517 +975,54 @@
       }
     },
     {
-      "seq": 36,
-      "tMs": 660,
-      "type": "action_attempted",
-      "actor": "participant",
-      "taskId": "T1",
-      "screen": "checkout",
-      "actionId": "A10",
-      "details": {
-        "actionName": "task.done"
-      }
-    },
-    {
-      "seq": 37,
-      "tMs": 660,
-      "type": "task_ended",
-      "actor": "system",
-      "taskId": "T1",
-      "screen": "checkout",
-      "actionId": "A10",
-      "details": {
-        "outcome": "success",
-        "reason": "participant_done",
-        "predicatePassed": true,
-        "criteria": {
-          "correct_quantity": true,
-          "verified": true,
-          "no_open_issue": true
-        },
-        "firstSatisfiedMs": 651
-      }
-    },
-    {
-      "seq": 38,
-      "tMs": 660,
-      "type": "screen_changed",
-      "actor": "participant",
-      "taskId": null,
-      "screen": "task_ready",
-      "actionId": "A10",
-      "details": {
-        "from": "checkout",
-        "to": "task_ready"
-      }
-    },
-    {
-      "seq": 39,
-      "tMs": 660,
-      "type": "action_result",
-      "actor": "system",
-      "taskId": "T1",
-      "screen": "task_ready",
-      "actionId": "A10",
-      "details": {
-        "actionName": "task.done",
-        "outcome": "accepted"
-      }
-    },
-    {
-      "seq": 40,
-      "tMs": 696,
-      "type": "action_attempted",
-      "actor": "participant",
-      "taskId": null,
-      "screen": "task_ready",
-      "actionId": "A11",
-      "details": {
-        "actionName": "task.start"
-      }
-    },
-    {
-      "seq": 41,
-      "tMs": 697,
-      "type": "transaction_reset",
-      "actor": "system",
-      "taskId": "T2",
-      "screen": "task_ready",
-      "actionId": "A11",
-      "details": {
-        "reasonCode": "task_boundary",
-        "lineCount": 1,
-        "discardedIssueIds": []
-      }
-    },
-    {
-      "seq": 42,
-      "tMs": 697,
-      "type": "task_started",
-      "actor": "participant",
-      "taskId": "T2",
-      "screen": "checkout",
-      "actionId": "A11",
-      "details": {
-        "seeded": [
-          {
-            "sku": "bread",
-            "qty": 1,
-            "lineId": "L2"
-          },
-          {
-            "sku": "eggs",
-            "qty": 1,
-            "lineId": "L3"
-          }
-        ]
-      }
-    },
-    {
-      "seq": 43,
-      "tMs": 697,
-      "type": "issue_opened",
-      "actor": "system",
-      "taskId": "T2",
-      "screen": "checkout",
-      "actionId": "A11",
-      "lineId": "L3",
-      "issueId": "I2",
-      "sku": "eggs",
-      "details": {
-        "issueType": "possible_duplicate",
-        "errorCategory": "injected_scenario"
-      }
-    },
-    {
-      "seq": 44,
-      "tMs": 697,
-      "type": "help_opened",
-      "actor": "system",
-      "taskId": "T2",
-      "screen": "help",
-      "actionId": "A11",
-      "issueId": "I2",
-      "details": {
-        "context": "possible_duplicate",
-        "trigger": "automatic"
-      }
-    },
-    {
       "seq": 45,
-      "tMs": 697,
-      "type": "screen_changed",
+      "tMs": 679,
+      "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T2",
-      "screen": "help",
-      "actionId": "A11",
+      "taskId": "S1",
+      "screen": "checkout",
+      "actionId": "A10",
       "details": {
-        "from": "task_ready",
-        "to": "help"
+        "actionName": "remove.open",
+        "target": {
+          "lineId": "L1"
+        }
       }
     },
     {
       "seq": 46,
-      "tMs": 697,
-      "type": "action_result",
-      "actor": "system",
-      "taskId": null,
-      "screen": "help",
-      "actionId": "A11",
-      "details": {
-        "actionName": "task.start",
-        "outcome": "accepted"
-      }
-    },
-    {
-      "seq": 47,
-      "tMs": 745,
-      "type": "action_attempted",
-      "actor": "participant",
-      "taskId": "T2",
-      "screen": "help",
-      "actionId": "A12",
-      "details": {
-        "actionName": "help.choose",
-        "target": {
-          "option": "remove_duplicate"
-        }
-      }
-    },
-    {
-      "seq": 48,
-      "tMs": 746,
-      "type": "help_action_selected",
-      "actor": "participant",
-      "taskId": "T2",
-      "screen": "help",
-      "actionId": "A12",
-      "issueId": "I2",
-      "details": {
-        "context": "possible_duplicate",
-        "optionId": "remove_duplicate"
-      }
-    },
-    {
-      "seq": 49,
-      "tMs": 746,
-      "type": "quantity_requested",
-      "actor": "participant",
-      "taskId": "T2",
-      "screen": "help",
-      "actionId": "A12",
-      "lineId": "L3",
-      "sku": "eggs",
-      "details": {
-        "oldQty": 2,
-        "newQty": 1,
-        "method": "duplicate_prompt",
-        "reason": "duplicate"
-      }
-    },
-    {
-      "seq": 50,
-      "tMs": 746,
-      "type": "verification_requested",
-      "actor": "participant",
-      "taskId": "T2",
-      "screen": "checkout",
-      "actionId": "A12",
-      "lineId": "L3",
-      "issueId": "I2",
-      "requestId": "R3",
-      "details": {
-        "method": "weight_check",
-        "attempt": 1
-      }
-    },
-    {
-      "seq": 51,
-      "tMs": 746,
-      "type": "help_closed",
-      "actor": "participant",
-      "taskId": "T2",
-      "screen": "checkout",
-      "actionId": "A12",
-      "issueId": "I2",
-      "details": {
-        "context": "possible_duplicate"
-      }
-    },
-    {
-      "seq": 52,
-      "tMs": 746,
+      "tMs": 679,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T2",
-      "screen": "checkout",
-      "actionId": "A12",
-      "details": {
-        "from": "help",
-        "to": "checkout"
-      }
-    },
-    {
-      "seq": 53,
-      "tMs": 746,
-      "type": "action_result",
-      "actor": "system",
-      "taskId": "T2",
-      "screen": "checkout",
-      "actionId": "A12",
-      "details": {
-        "actionName": "help.choose",
-        "outcome": "accepted"
-      }
-    },
-    {
-      "seq": 54,
-      "tMs": 827,
-      "type": "verification_result",
-      "actor": "system",
-      "taskId": "T2",
-      "screen": "checkout",
-      "actionId": "A12",
-      "lineId": "L3",
-      "issueId": "I2",
-      "requestId": "R3",
-      "details": {
-        "result": "success",
-        "method": "weight_check",
-        "attempt": 1
-      }
-    },
-    {
-      "seq": 55,
-      "tMs": 827,
-      "type": "quantity_committed",
-      "actor": "system",
-      "taskId": "T2",
-      "screen": "checkout",
-      "actionId": "A12",
-      "lineId": "L3",
-      "requestId": "R3",
-      "sku": "eggs",
-      "details": {
-        "oldQty": 2,
-        "newQty": 1,
-        "method": "duplicate_prompt",
-        "reason": "duplicate"
-      }
-    },
-    {
-      "seq": 56,
-      "tMs": 827,
-      "type": "issue_resolved",
-      "actor": "system",
-      "taskId": "T2",
-      "screen": "checkout",
-      "actionId": "A12",
-      "lineId": "L3",
-      "issueId": "I2",
-      "details": {
-        "issueType": "possible_duplicate",
-        "finalStatus": "resolved",
-        "resolutionMethod": "verified"
-      }
-    },
-    {
-      "seq": 57,
-      "tMs": 842,
-      "type": "action_attempted",
-      "actor": "participant",
-      "taskId": "T2",
-      "screen": "checkout",
-      "actionId": "A13",
-      "details": {
-        "actionName": "task.done"
-      }
-    },
-    {
-      "seq": 58,
-      "tMs": 842,
-      "type": "task_ended",
-      "actor": "system",
-      "taskId": "T2",
-      "screen": "checkout",
-      "actionId": "A13",
-      "details": {
-        "outcome": "success",
-        "reason": "participant_done",
-        "predicatePassed": true,
-        "criteria": {
-          "intended_quantity": true,
-          "verified": true,
-          "issue_cleared": true
-        },
-        "firstSatisfiedMs": 827
-      }
-    },
-    {
-      "seq": 59,
-      "tMs": 842,
-      "type": "screen_changed",
-      "actor": "participant",
-      "taskId": null,
-      "screen": "task_ready",
-      "actionId": "A13",
-      "details": {
-        "from": "checkout",
-        "to": "task_ready"
-      }
-    },
-    {
-      "seq": 60,
-      "tMs": 842,
-      "type": "action_result",
-      "actor": "system",
-      "taskId": "T2",
-      "screen": "task_ready",
-      "actionId": "A13",
-      "details": {
-        "actionName": "task.done",
-        "outcome": "accepted"
-      }
-    },
-    {
-      "seq": 61,
-      "tMs": 878,
-      "type": "action_attempted",
-      "actor": "participant",
-      "taskId": null,
-      "screen": "task_ready",
-      "actionId": "A14",
-      "details": {
-        "actionName": "task.start"
-      }
-    },
-    {
-      "seq": 62,
-      "tMs": 879,
-      "type": "transaction_reset",
-      "actor": "system",
-      "taskId": "T3",
-      "screen": "task_ready",
-      "actionId": "A14",
-      "details": {
-        "reasonCode": "task_boundary",
-        "lineCount": 2,
-        "discardedIssueIds": []
-      }
-    },
-    {
-      "seq": 63,
-      "tMs": 879,
-      "type": "task_started",
-      "actor": "participant",
-      "taskId": "T3",
-      "screen": "checkout",
-      "actionId": "A14",
-      "details": {
-        "seeded": [
-          {
-            "sku": "milk",
-            "qty": 1,
-            "lineId": "L4"
-          },
-          {
-            "sku": "bread",
-            "qty": 1,
-            "lineId": "L5"
-          },
-          {
-            "sku": "juice",
-            "qty": 1,
-            "lineId": "L6"
-          },
-          {
-            "sku": "cereal",
-            "qty": 1,
-            "lineId": "L7"
-          },
-          {
-            "sku": "bananas",
-            "qty": 1,
-            "lineId": "L8"
-          }
-        ]
-      }
-    },
-    {
-      "seq": 64,
-      "tMs": 879,
-      "type": "screen_changed",
-      "actor": "participant",
-      "taskId": "T3",
-      "screen": "checkout",
-      "actionId": "A14",
-      "details": {
-        "from": "task_ready",
-        "to": "checkout"
-      }
-    },
-    {
-      "seq": 65,
-      "tMs": 879,
-      "type": "action_result",
-      "actor": "system",
-      "taskId": null,
-      "screen": "checkout",
-      "actionId": "A14",
-      "details": {
-        "actionName": "task.start",
-        "outcome": "accepted"
-      }
-    },
-    {
-      "seq": 66,
-      "tMs": 927,
-      "type": "action_attempted",
-      "actor": "participant",
-      "taskId": "T3",
-      "screen": "checkout",
-      "actionId": "A15",
-      "details": {
-        "actionName": "remove.open",
-        "target": {
-          "lineId": "L4"
-        }
-      }
-    },
-    {
-      "seq": 67,
-      "tMs": 927,
-      "type": "screen_changed",
-      "actor": "participant",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "removal_confirm",
-      "actionId": "A15",
+      "actionId": "A10",
       "details": {
         "from": "checkout",
         "to": "removal_confirm"
       }
     },
     {
-      "seq": 68,
-      "tMs": 927,
+      "seq": 47,
+      "tMs": 679,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "removal_confirm",
-      "actionId": "A15",
+      "actionId": "A10",
       "details": {
         "actionName": "remove.open",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 69,
-      "tMs": 970,
+      "seq": 48,
+      "tMs": 723,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "removal_confirm",
-      "actionId": "A16",
+      "actionId": "A11",
       "details": {
         "actionName": "remove.confirm",
         "target": {
@@ -1339,14 +1031,14 @@
       }
     },
     {
-      "seq": 70,
-      "tMs": 971,
+      "seq": 49,
+      "tMs": 723,
       "type": "removal_requested",
       "actor": "participant",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "removal_confirm",
-      "actionId": "A16",
-      "lineId": "L4",
+      "actionId": "A11",
+      "lineId": "L1",
       "sku": "milk",
       "details": {
         "reason": "unwanted",
@@ -1354,14 +1046,14 @@
       }
     },
     {
-      "seq": 71,
-      "tMs": 971,
+      "seq": 50,
+      "tMs": 723,
       "type": "issue_opened",
       "actor": "system",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "removal_confirm",
-      "actionId": "A16",
-      "lineId": "L4",
+      "actionId": "A11",
+      "lineId": "L1",
       "issueId": "I3",
       "sku": "milk",
       "details": {
@@ -1369,39 +1061,39 @@
       }
     },
     {
-      "seq": 72,
-      "tMs": 971,
+      "seq": 51,
+      "tMs": 723,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A16",
+      "actionId": "A11",
       "details": {
         "from": "removal_confirm",
         "to": "checkout"
       }
     },
     {
-      "seq": 73,
-      "tMs": 971,
+      "seq": 52,
+      "tMs": 723,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A16",
+      "actionId": "A11",
       "details": {
         "actionName": "remove.confirm",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 74,
-      "tMs": 1026,
+      "seq": 53,
+      "tMs": 765,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A17",
+      "actionId": "A12",
       "details": {
         "actionName": "physical.confirm",
         "target": {
@@ -1410,14 +1102,14 @@
       }
     },
     {
-      "seq": 75,
-      "tMs": 1026,
+      "seq": 54,
+      "tMs": 765,
       "type": "verification_requested",
       "actor": "participant",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A17",
-      "lineId": "L4",
+      "actionId": "A12",
+      "lineId": "L1",
       "issueId": "I3",
       "requestId": "R4",
       "details": {
@@ -1426,27 +1118,27 @@
       }
     },
     {
-      "seq": 76,
-      "tMs": 1026,
+      "seq": 55,
+      "tMs": 765,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A17",
+      "actionId": "A12",
       "details": {
         "actionName": "physical.confirm",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 77,
-      "tMs": 1111,
+      "seq": 56,
+      "tMs": 851,
       "type": "verification_result",
       "actor": "system",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A17",
-      "lineId": "L4",
+      "actionId": "A12",
+      "lineId": "L1",
       "issueId": "I3",
       "requestId": "R4",
       "details": {
@@ -1456,14 +1148,14 @@
       }
     },
     {
-      "seq": 78,
-      "tMs": 1111,
+      "seq": 57,
+      "tMs": 851,
       "type": "removal_committed",
       "actor": "system",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A17",
-      "lineId": "L4",
+      "actionId": "A12",
+      "lineId": "L1",
       "requestId": "R4",
       "sku": "milk",
       "details": {
@@ -1472,14 +1164,14 @@
       }
     },
     {
-      "seq": 79,
-      "tMs": 1111,
+      "seq": 58,
+      "tMs": 851,
       "type": "issue_resolved",
       "actor": "system",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A17",
-      "lineId": "L4",
+      "actionId": "A12",
+      "lineId": "L1",
       "issueId": "I3",
       "details": {
         "issueType": "removal_pending",
@@ -1488,145 +1180,166 @@
       }
     },
     {
-      "seq": 80,
-      "tMs": 1125,
+      "seq": 59,
+      "tMs": 862,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A18",
+      "actionId": "A13",
       "details": {
         "actionName": "task.done"
       }
     },
     {
-      "seq": 81,
-      "tMs": 1125,
+      "seq": 60,
+      "tMs": 862,
       "type": "task_ended",
       "actor": "system",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "checkout",
-      "actionId": "A18",
+      "actionId": "A13",
       "details": {
         "outcome": "success",
         "reason": "participant_done",
         "predicatePassed": true,
         "criteria": {
-          "line_removed": true,
-          "verification_complete": true
+          "soup_quantity_correct": true,
+          "soup_verified": true,
+          "soup_no_open_issue": true,
+          "eggs_quantity_correct": true,
+          "eggs_verified": true,
+          "duplicate_cleared": true,
+          "milk_removed": true,
+          "milk_removal_verified": true,
+          "other_items_kept": true
         },
-        "firstSatisfiedMs": 1111
+        "parts": {
+          "quantity_adjustment": {
+            "passed": true,
+            "firstSatisfiedMs": 664
+          },
+          "duplicate_correction": {
+            "passed": true,
+            "firstSatisfiedMs": 272
+          },
+          "item_removal": {
+            "passed": true,
+            "firstSatisfiedMs": 851
+          }
+        },
+        "firstSatisfiedMs": 851
       }
     },
     {
-      "seq": 82,
-      "tMs": 1125,
+      "seq": 61,
+      "tMs": 862,
       "type": "screen_changed",
       "actor": "participant",
       "taskId": null,
       "screen": "task_ready",
-      "actionId": "A18",
+      "actionId": "A13",
       "details": {
         "from": "checkout",
         "to": "task_ready"
       }
     },
     {
-      "seq": 83,
-      "tMs": 1125,
+      "seq": 62,
+      "tMs": 862,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T3",
+      "taskId": "S1",
       "screen": "task_ready",
-      "actionId": "A18",
+      "actionId": "A13",
       "details": {
         "actionName": "task.done",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 84,
-      "tMs": 1164,
+      "seq": 63,
+      "tMs": 899,
       "type": "action_attempted",
       "actor": "participant",
       "taskId": null,
       "screen": "task_ready",
-      "actionId": "A19",
+      "actionId": "A14",
       "details": {
         "actionName": "task.start"
       }
     },
     {
-      "seq": 85,
-      "tMs": 1164,
+      "seq": 64,
+      "tMs": 900,
       "type": "transaction_reset",
       "actor": "system",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "task_ready",
-      "actionId": "A19",
+      "actionId": "A14",
       "details": {
         "reasonCode": "task_boundary",
-        "lineCount": 4,
+        "lineCount": 5,
         "discardedIssueIds": []
       }
     },
     {
-      "seq": 86,
-      "tMs": 1164,
+      "seq": 65,
+      "tMs": 900,
       "type": "task_started",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A19",
+      "actionId": "A14",
       "details": {
         "seeded": [
           {
             "sku": "eggs",
             "qty": 1,
-            "lineId": "L9"
+            "lineId": "L7"
           },
           {
             "sku": "bread",
             "qty": 1,
-            "lineId": "L10"
+            "lineId": "L8"
           }
         ]
       }
     },
     {
-      "seq": 87,
-      "tMs": 1164,
+      "seq": 66,
+      "tMs": 900,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A19",
+      "actionId": "A14",
       "details": {
         "from": "task_ready",
         "to": "checkout"
       }
     },
     {
-      "seq": 88,
-      "tMs": 1164,
+      "seq": 67,
+      "tMs": 900,
       "type": "action_result",
       "actor": "system",
       "taskId": null,
       "screen": "checkout",
-      "actionId": "A19",
+      "actionId": "A14",
       "details": {
         "actionName": "task.start",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 89,
-      "tMs": 1200,
+      "seq": 68,
+      "tMs": 944,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A20",
+      "actionId": "A15",
       "details": {
         "actionName": "scan.item",
         "target": {
@@ -1635,26 +1348,26 @@
       }
     },
     {
-      "seq": 90,
-      "tMs": 1200,
+      "seq": 69,
+      "tMs": 944,
       "type": "scan_attempted",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A20",
+      "actionId": "A15",
       "details": {
         "physicalItem": "cereal",
         "retry": false
       }
     },
     {
-      "seq": 91,
-      "tMs": 1200,
+      "seq": 70,
+      "tMs": 944,
       "type": "scan_result",
       "actor": "system",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A20",
+      "actionId": "A15",
       "details": {
         "result": "failure",
         "failureCode": "unreadable_barcode",
@@ -1663,26 +1376,26 @@
       }
     },
     {
-      "seq": 92,
-      "tMs": 1200,
+      "seq": 71,
+      "tMs": 944,
       "type": "issue_opened",
       "actor": "system",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A20",
+      "actionId": "A15",
       "issueId": "I4",
       "details": {
         "issueType": "unreadable_barcode"
       }
     },
     {
-      "seq": 93,
-      "tMs": 1200,
+      "seq": 72,
+      "tMs": 944,
       "type": "help_opened",
       "actor": "system",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "help",
-      "actionId": "A20",
+      "actionId": "A15",
       "issueId": "I4",
       "details": {
         "context": "unreadable_barcode",
@@ -1690,39 +1403,39 @@
       }
     },
     {
-      "seq": 94,
-      "tMs": 1200,
+      "seq": 73,
+      "tMs": 944,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "help",
-      "actionId": "A20",
+      "actionId": "A15",
       "details": {
         "from": "checkout",
         "to": "help"
       }
     },
     {
-      "seq": 95,
-      "tMs": 1200,
+      "seq": 74,
+      "tMs": 944,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "help",
-      "actionId": "A20",
+      "actionId": "A15",
       "details": {
         "actionName": "scan.item",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 96,
-      "tMs": 1235,
+      "seq": 75,
+      "tMs": 987,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "help",
-      "actionId": "A21",
+      "actionId": "A16",
       "details": {
         "actionName": "help.choose",
         "target": {
@@ -1731,13 +1444,13 @@
       }
     },
     {
-      "seq": 97,
-      "tMs": 1235,
+      "seq": 76,
+      "tMs": 987,
       "type": "help_action_selected",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "help",
-      "actionId": "A21",
+      "actionId": "A16",
       "issueId": "I4",
       "details": {
         "context": "unreadable_barcode",
@@ -1745,65 +1458,65 @@
       }
     },
     {
-      "seq": 98,
-      "tMs": 1235,
+      "seq": 77,
+      "tMs": 987,
       "type": "help_closed",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "manual_entry",
-      "actionId": "A21",
+      "actionId": "A16",
       "issueId": "I4",
       "details": {
         "context": "unreadable_barcode"
       }
     },
     {
-      "seq": 99,
-      "tMs": 1235,
+      "seq": 78,
+      "tMs": 987,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "manual_entry",
-      "actionId": "A21",
+      "actionId": "A16",
       "details": {
         "from": "help",
         "to": "manual_entry"
       }
     },
     {
-      "seq": 100,
-      "tMs": 1235,
+      "seq": 79,
+      "tMs": 987,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "manual_entry",
-      "actionId": "A21",
+      "actionId": "A16",
       "details": {
         "actionName": "help.choose",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 101,
-      "tMs": 1471,
+      "seq": 80,
+      "tMs": 1254,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "manual_entry",
-      "actionId": "A22",
+      "actionId": "A17",
       "details": {
         "actionName": "manual.submit"
       }
     },
     {
-      "seq": 102,
-      "tMs": 1471,
+      "seq": 81,
+      "tMs": 1254,
       "type": "quantity_committed",
       "actor": "system",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "manual_entry",
-      "actionId": "A22",
-      "lineId": "L11",
+      "actionId": "A17",
+      "lineId": "L9",
       "sku": "cereal",
       "details": {
         "oldQty": 0,
@@ -1812,54 +1525,57 @@
       }
     },
     {
-      "seq": 103,
-      "tMs": 1471,
+      "seq": 82,
+      "tMs": 1254,
       "type": "issue_resolved",
       "actor": "system",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A22",
+      "actionId": "A17",
       "issueId": "I4",
       "details": {
         "issueType": "unreadable_barcode",
         "finalStatus": "resolved",
-        "resolutionMethod": "manual_entry"
+        "resolutionMethod": "manual_entry",
+        "physicalItem": "cereal",
+        "resolvedSku": "cereal",
+        "identificationMatch": true
       }
     },
     {
-      "seq": 104,
-      "tMs": 1471,
+      "seq": 83,
+      "tMs": 1254,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A22",
+      "actionId": "A17",
       "details": {
         "from": "manual_entry",
         "to": "checkout"
       }
     },
     {
-      "seq": 105,
-      "tMs": 1471,
+      "seq": 84,
+      "tMs": 1254,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A22",
+      "actionId": "A17",
       "details": {
         "actionName": "manual.submit",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 106,
-      "tMs": 1508,
+      "seq": 85,
+      "tMs": 1299,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A23",
+      "actionId": "A18",
       "details": {
         "actionName": "physical.confirm",
         "target": {
@@ -1868,14 +1584,14 @@
       }
     },
     {
-      "seq": 107,
-      "tMs": 1508,
+      "seq": 86,
+      "tMs": 1299,
       "type": "verification_requested",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A23",
-      "lineId": "L11",
+      "actionId": "A18",
+      "lineId": "L9",
       "requestId": "R5",
       "details": {
         "method": "bag_scale",
@@ -1883,27 +1599,27 @@
       }
     },
     {
-      "seq": 108,
-      "tMs": 1508,
+      "seq": 87,
+      "tMs": 1299,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A23",
+      "actionId": "A18",
       "details": {
         "actionName": "physical.confirm",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 109,
-      "tMs": 1590,
+      "seq": 88,
+      "tMs": 1379,
       "type": "verification_result",
       "actor": "system",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A23",
-      "lineId": "L11",
+      "actionId": "A18",
+      "lineId": "L9",
       "requestId": "R5",
       "details": {
         "result": "success",
@@ -1912,204 +1628,76 @@
       }
     },
     {
-      "seq": 110,
-      "tMs": 1598,
+      "seq": 89,
+      "tMs": 1392,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T4",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A24",
-      "details": {
-        "actionName": "task.done"
-      }
-    },
-    {
-      "seq": 111,
-      "tMs": 1598,
-      "type": "task_ended",
-      "actor": "system",
-      "taskId": "T4",
-      "screen": "checkout",
-      "actionId": "A24",
-      "details": {
-        "outcome": "success",
-        "reason": "participant_done",
-        "predicatePassed": true,
-        "criteria": {
-          "item_identified": true,
-          "verified": true,
-          "recovery_complete": true
-        },
-        "firstSatisfiedMs": 1590
-      }
-    },
-    {
-      "seq": 112,
-      "tMs": 1598,
-      "type": "screen_changed",
-      "actor": "participant",
-      "taskId": null,
-      "screen": "task_ready",
-      "actionId": "A24",
-      "details": {
-        "from": "checkout",
-        "to": "task_ready"
-      }
-    },
-    {
-      "seq": 113,
-      "tMs": 1598,
-      "type": "action_result",
-      "actor": "system",
-      "taskId": "T4",
-      "screen": "task_ready",
-      "actionId": "A24",
-      "details": {
-        "actionName": "task.done",
-        "outcome": "accepted"
-      }
-    },
-    {
-      "seq": 114,
-      "tMs": 1634,
-      "type": "action_attempted",
-      "actor": "participant",
-      "taskId": null,
-      "screen": "task_ready",
-      "actionId": "A25",
-      "details": {
-        "actionName": "task.start"
-      }
-    },
-    {
-      "seq": 115,
-      "tMs": 1635,
-      "type": "transaction_reset",
-      "actor": "system",
-      "taskId": "T5",
-      "screen": "task_ready",
-      "actionId": "A25",
-      "details": {
-        "reasonCode": "task_boundary",
-        "lineCount": 3,
-        "discardedIssueIds": []
-      }
-    },
-    {
-      "seq": 116,
-      "tMs": 1635,
-      "type": "task_started",
-      "actor": "participant",
-      "taskId": "T5",
-      "screen": "checkout",
-      "actionId": "A25",
-      "details": {
-        "seeded": [
-          {
-            "sku": "eggs",
-            "qty": 1,
-            "lineId": "L12"
-          }
-        ]
-      }
-    },
-    {
-      "seq": 117,
-      "tMs": 1635,
-      "type": "screen_changed",
-      "actor": "participant",
-      "taskId": "T5",
-      "screen": "checkout",
-      "actionId": "A25",
-      "details": {
-        "from": "task_ready",
-        "to": "checkout"
-      }
-    },
-    {
-      "seq": 118,
-      "tMs": 1635,
-      "type": "action_result",
-      "actor": "system",
-      "taskId": null,
-      "screen": "checkout",
-      "actionId": "A25",
-      "details": {
-        "actionName": "task.start",
-        "outcome": "accepted"
-      }
-    },
-    {
-      "seq": 119,
-      "tMs": 1671,
-      "type": "action_attempted",
-      "actor": "participant",
-      "taskId": "T5",
-      "screen": "checkout",
-      "actionId": "A26",
+      "actionId": "A19",
       "details": {
         "actionName": "lookup.open"
       }
     },
     {
-      "seq": 120,
-      "tMs": 1671,
+      "seq": 90,
+      "tMs": 1392,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "lookup",
-      "actionId": "A26",
+      "actionId": "A19",
       "details": {
         "from": "checkout",
         "to": "lookup"
       }
     },
     {
-      "seq": 121,
-      "tMs": 1671,
+      "seq": 91,
+      "tMs": 1392,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "lookup",
-      "actionId": "A26",
+      "actionId": "A19",
       "details": {
         "actionName": "lookup.open",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 122,
-      "tMs": 1708,
+      "seq": 92,
+      "tMs": 1429,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "lookup",
-      "actionId": "A27",
+      "actionId": "A20",
       "details": {
         "actionName": "lookup.search"
       }
     },
     {
-      "seq": 123,
-      "tMs": 1708,
+      "seq": 93,
+      "tMs": 1429,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "lookup",
-      "actionId": "A27",
+      "actionId": "A20",
       "details": {
         "actionName": "lookup.search",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 124,
-      "tMs": 1817,
+      "seq": 94,
+      "tMs": 1535,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "lookup",
-      "actionId": "A28",
+      "actionId": "A21",
       "details": {
         "actionName": "lookup.select",
         "target": {
@@ -2118,77 +1706,77 @@
       }
     },
     {
-      "seq": 125,
-      "tMs": 1817,
+      "seq": 95,
+      "tMs": 1535,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "weigh",
-      "actionId": "A28",
+      "actionId": "A21",
       "details": {
         "from": "lookup",
         "to": "weigh"
       }
     },
     {
-      "seq": 126,
-      "tMs": 1817,
+      "seq": 96,
+      "tMs": 1535,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "weigh",
-      "actionId": "A28",
+      "actionId": "A21",
       "details": {
         "actionName": "lookup.select",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 127,
-      "tMs": 1856,
+      "seq": 97,
+      "tMs": 1575,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "weigh",
-      "actionId": "A29",
+      "actionId": "A22",
       "details": {
         "actionName": "scale.place"
       }
     },
     {
-      "seq": 128,
-      "tMs": 1856,
+      "seq": 98,
+      "tMs": 1575,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "weigh",
-      "actionId": "A29",
+      "actionId": "A22",
       "details": {
         "actionName": "scale.place",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 129,
-      "tMs": 1891,
+      "seq": 99,
+      "tMs": 1613,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "weigh",
-      "actionId": "A30",
+      "actionId": "A23",
       "details": {
         "actionName": "weigh.confirm"
       }
     },
     {
-      "seq": 130,
-      "tMs": 1891,
+      "seq": 100,
+      "tMs": 1615,
       "type": "quantity_committed",
       "actor": "system",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "weigh",
-      "actionId": "A30",
-      "lineId": "L13",
+      "actionId": "A23",
+      "lineId": "L10",
       "sku": "gala_apples",
       "details": {
         "oldQty": 0,
@@ -2198,39 +1786,39 @@
       }
     },
     {
-      "seq": 131,
-      "tMs": 1891,
+      "seq": 101,
+      "tMs": 1615,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A30",
+      "actionId": "A23",
       "details": {
         "from": "weigh",
         "to": "checkout"
       }
     },
     {
-      "seq": 132,
-      "tMs": 1891,
+      "seq": 102,
+      "tMs": 1615,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A30",
+      "actionId": "A23",
       "details": {
         "actionName": "weigh.confirm",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 133,
-      "tMs": 1930,
+      "seq": 103,
+      "tMs": 1654,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A31",
+      "actionId": "A24",
       "details": {
         "actionName": "physical.confirm",
         "target": {
@@ -2239,14 +1827,14 @@
       }
     },
     {
-      "seq": 134,
-      "tMs": 1930,
+      "seq": 104,
+      "tMs": 1654,
       "type": "verification_requested",
       "actor": "participant",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A31",
-      "lineId": "L13",
+      "actionId": "A24",
+      "lineId": "L10",
       "requestId": "R6",
       "details": {
         "method": "bag_scale",
@@ -2254,27 +1842,27 @@
       }
     },
     {
-      "seq": 135,
-      "tMs": 1930,
+      "seq": 105,
+      "tMs": 1654,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A31",
+      "actionId": "A24",
       "details": {
         "actionName": "physical.confirm",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 136,
-      "tMs": 2014,
+      "seq": 106,
+      "tMs": 1735,
       "type": "verification_result",
       "actor": "system",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A31",
-      "lineId": "L13",
+      "actionId": "A24",
+      "lineId": "L10",
       "requestId": "R6",
       "details": {
         "result": "success",
@@ -2283,174 +1871,187 @@
       }
     },
     {
-      "seq": 137,
-      "tMs": 2021,
+      "seq": 107,
+      "tMs": 1744,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A32",
+      "actionId": "A25",
       "details": {
         "actionName": "task.done"
       }
     },
     {
-      "seq": 138,
-      "tMs": 2021,
+      "seq": 108,
+      "tMs": 1744,
       "type": "task_ended",
       "actor": "system",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "checkout",
-      "actionId": "A32",
+      "actionId": "A25",
       "details": {
         "outcome": "success",
         "reason": "participant_done",
         "predicatePassed": true,
         "criteria": {
-          "correct_produce": true,
-          "weight_committed": true,
-          "verified": true,
-          "no_open_issue": true
+          "cereal_identified": true,
+          "cereal_verified": true,
+          "scan_problem_cleared": true,
+          "apples_identified": true,
+          "apples_weighed": true,
+          "apples_verified": true,
+          "produce_problem_cleared": true
         },
-        "firstSatisfiedMs": 2014
+        "parts": {
+          "barcode_recovery": {
+            "passed": true,
+            "firstSatisfiedMs": 1379
+          },
+          "produce_identification": {
+            "passed": true,
+            "firstSatisfiedMs": 1735
+          }
+        },
+        "firstSatisfiedMs": 1735
       }
     },
     {
-      "seq": 139,
-      "tMs": 2021,
+      "seq": 109,
+      "tMs": 1744,
       "type": "screen_changed",
       "actor": "participant",
       "taskId": null,
       "screen": "task_ready",
-      "actionId": "A32",
+      "actionId": "A25",
       "details": {
         "from": "checkout",
         "to": "task_ready"
       }
     },
     {
-      "seq": 140,
-      "tMs": 2021,
+      "seq": 110,
+      "tMs": 1744,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T5",
+      "taskId": "S2",
       "screen": "task_ready",
-      "actionId": "A32",
+      "actionId": "A25",
       "details": {
         "actionName": "task.done",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 141,
-      "tMs": 2060,
+      "seq": 111,
+      "tMs": 1778,
       "type": "action_attempted",
       "actor": "participant",
       "taskId": null,
       "screen": "task_ready",
-      "actionId": "A33",
+      "actionId": "A26",
       "details": {
         "actionName": "task.start"
       }
     },
     {
-      "seq": 142,
-      "tMs": 2060,
+      "seq": 112,
+      "tMs": 1779,
       "type": "transaction_reset",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "task_ready",
-      "actionId": "A33",
+      "actionId": "A26",
       "details": {
         "reasonCode": "task_boundary",
-        "lineCount": 2,
+        "lineCount": 4,
         "discardedIssueIds": []
       }
     },
     {
-      "seq": 143,
-      "tMs": 2060,
+      "seq": 113,
+      "tMs": 1779,
       "type": "task_started",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "welcome",
-      "actionId": "A33",
+      "actionId": "A26",
       "details": {
         "seeded": []
       }
     },
     {
-      "seq": 144,
-      "tMs": 2060,
+      "seq": 114,
+      "tMs": 1779,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "welcome",
-      "actionId": "A33",
+      "actionId": "A26",
       "details": {
         "from": "task_ready",
         "to": "welcome"
       }
     },
     {
-      "seq": 145,
-      "tMs": 2060,
+      "seq": 115,
+      "tMs": 1779,
       "type": "action_result",
       "actor": "system",
       "taskId": null,
       "screen": "welcome",
-      "actionId": "A33",
+      "actionId": "A26",
       "details": {
         "actionName": "task.start",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 146,
-      "tMs": 2096,
+      "seq": 116,
+      "tMs": 1818,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "welcome",
-      "actionId": "A34",
+      "actionId": "A27",
       "details": {
         "actionName": "kiosk.start"
       }
     },
     {
-      "seq": 147,
-      "tMs": 2096,
+      "seq": 117,
+      "tMs": 1818,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A34",
+      "actionId": "A27",
       "details": {
         "from": "welcome",
         "to": "checkout"
       }
     },
     {
-      "seq": 148,
-      "tMs": 2096,
+      "seq": 118,
+      "tMs": 1818,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A34",
+      "actionId": "A27",
       "details": {
         "actionName": "kiosk.start",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 149,
-      "tMs": 2132,
+      "seq": 119,
+      "tMs": 1853,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A35",
+      "actionId": "A28",
       "details": {
         "actionName": "scan.item",
         "target": {
@@ -2459,26 +2060,26 @@
       }
     },
     {
-      "seq": 150,
-      "tMs": 2132,
+      "seq": 120,
+      "tMs": 1853,
       "type": "scan_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A35",
+      "actionId": "A28",
       "details": {
         "physicalItem": "paper_towels",
         "retry": false
       }
     },
     {
-      "seq": 151,
-      "tMs": 2132,
+      "seq": 121,
+      "tMs": 1853,
       "type": "scan_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A35",
+      "actionId": "A28",
       "details": {
         "result": "failure",
         "failureCode": "unreadable_barcode",
@@ -2487,26 +2088,26 @@
       }
     },
     {
-      "seq": 152,
-      "tMs": 2132,
+      "seq": 122,
+      "tMs": 1853,
       "type": "issue_opened",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A35",
+      "actionId": "A28",
       "issueId": "I5",
       "details": {
         "issueType": "unreadable_barcode"
       }
     },
     {
-      "seq": 153,
-      "tMs": 2132,
+      "seq": 123,
+      "tMs": 1853,
       "type": "help_opened",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A35",
+      "actionId": "A28",
       "issueId": "I5",
       "details": {
         "context": "unreadable_barcode",
@@ -2514,39 +2115,39 @@
       }
     },
     {
-      "seq": 154,
-      "tMs": 2132,
+      "seq": 124,
+      "tMs": 1853,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A35",
+      "actionId": "A28",
       "details": {
         "from": "checkout",
         "to": "help"
       }
     },
     {
-      "seq": 155,
-      "tMs": 2132,
+      "seq": 125,
+      "tMs": 1853,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A35",
+      "actionId": "A28",
       "details": {
         "actionName": "scan.item",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 156,
-      "tMs": 2168,
+      "seq": 126,
+      "tMs": 1889,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A36",
+      "actionId": "A29",
       "details": {
         "actionName": "help.choose",
         "target": {
@@ -2555,13 +2156,13 @@
       }
     },
     {
-      "seq": 157,
-      "tMs": 2169,
+      "seq": 127,
+      "tMs": 1889,
       "type": "help_action_selected",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A36",
+      "actionId": "A29",
       "issueId": "I5",
       "details": {
         "context": "unreadable_barcode",
@@ -2569,13 +2170,13 @@
       }
     },
     {
-      "seq": 158,
-      "tMs": 2169,
+      "seq": 128,
+      "tMs": 1889,
       "type": "issue_deferred",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A36",
+      "actionId": "A29",
       "issueId": "I5",
       "details": {
         "issueType": "unreadable_barcode",
@@ -2583,52 +2184,52 @@
       }
     },
     {
-      "seq": 159,
-      "tMs": 2169,
+      "seq": 129,
+      "tMs": 1889,
       "type": "help_closed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A36",
+      "actionId": "A29",
       "issueId": "I5",
       "details": {
         "context": "unreadable_barcode"
       }
     },
     {
-      "seq": 160,
-      "tMs": 2169,
+      "seq": 130,
+      "tMs": 1889,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A36",
+      "actionId": "A29",
       "details": {
         "from": "help",
         "to": "checkout"
       }
     },
     {
-      "seq": 161,
-      "tMs": 2169,
+      "seq": 131,
+      "tMs": 1889,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A36",
+      "actionId": "A29",
       "details": {
         "actionName": "help.choose",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 162,
-      "tMs": 2205,
+      "seq": 132,
+      "tMs": 1929,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A37",
+      "actionId": "A30",
       "details": {
         "actionName": "scan.item",
         "target": {
@@ -2637,27 +2238,27 @@
       }
     },
     {
-      "seq": 163,
-      "tMs": 2206,
+      "seq": 133,
+      "tMs": 1929,
       "type": "scan_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A37",
+      "actionId": "A30",
       "details": {
         "physicalItem": "juice",
         "retry": false
       }
     },
     {
-      "seq": 164,
-      "tMs": 2206,
+      "seq": 134,
+      "tMs": 1929,
       "type": "scan_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A37",
-      "lineId": "L14",
+      "actionId": "A30",
+      "lineId": "L11",
       "sku": "juice",
       "details": {
         "result": "success",
@@ -2667,26 +2268,26 @@
       }
     },
     {
-      "seq": 165,
-      "tMs": 2206,
+      "seq": 135,
+      "tMs": 1929,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A37",
+      "actionId": "A30",
       "details": {
         "actionName": "scan.item",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 166,
-      "tMs": 2241,
+      "seq": 136,
+      "tMs": 1965,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A38",
+      "actionId": "A31",
       "details": {
         "actionName": "physical.confirm",
         "target": {
@@ -2695,14 +2296,14 @@
       }
     },
     {
-      "seq": 167,
-      "tMs": 2241,
+      "seq": 137,
+      "tMs": 1965,
       "type": "verification_requested",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A38",
-      "lineId": "L14",
+      "actionId": "A31",
+      "lineId": "L11",
       "requestId": "R7",
       "details": {
         "method": "bag_scale",
@@ -2710,27 +2311,27 @@
       }
     },
     {
-      "seq": 168,
-      "tMs": 2241,
+      "seq": 138,
+      "tMs": 1965,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A38",
+      "actionId": "A31",
       "details": {
         "actionName": "physical.confirm",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 169,
-      "tMs": 2324,
+      "seq": 139,
+      "tMs": 2046,
       "type": "verification_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A38",
-      "lineId": "L14",
+      "actionId": "A31",
+      "lineId": "L11",
       "requestId": "R7",
       "details": {
         "result": "success",
@@ -2739,34 +2340,34 @@
       }
     },
     {
-      "seq": 170,
-      "tMs": 2337,
+      "seq": 140,
+      "tMs": 2057,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A39",
+      "actionId": "A32",
       "details": {
         "actionName": "pay.start"
       }
     },
     {
-      "seq": 171,
-      "tMs": 2337,
+      "seq": 141,
+      "tMs": 2057,
       "type": "payment_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A39"
+      "actionId": "A32"
     },
     {
-      "seq": 172,
-      "tMs": 2337,
+      "seq": 142,
+      "tMs": 2057,
       "type": "payment_blocked",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A39",
+      "actionId": "A32",
       "details": {
         "blockingReason": "unresolved_issues",
         "reasons": [
@@ -2776,13 +2377,13 @@
       }
     },
     {
-      "seq": 173,
-      "tMs": 2337,
+      "seq": 143,
+      "tMs": 2057,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A39",
+      "actionId": "A32",
       "details": {
         "actionName": "pay.start",
         "outcome": "rejected",
@@ -2790,38 +2391,38 @@
       }
     },
     {
-      "seq": 174,
-      "tMs": 2375,
+      "seq": 144,
+      "tMs": 2095,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A40",
+      "actionId": "A33",
       "details": {
         "actionName": "attention.focus"
       }
     },
     {
-      "seq": 175,
-      "tMs": 2375,
+      "seq": 145,
+      "tMs": 2095,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A40",
+      "actionId": "A33",
       "details": {
         "actionName": "attention.focus",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 176,
-      "tMs": 2411,
+      "seq": 146,
+      "tMs": 2138,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A41",
+      "actionId": "A34",
       "details": {
         "actionName": "issue.open",
         "target": {
@@ -2830,13 +2431,13 @@
       }
     },
     {
-      "seq": 177,
-      "tMs": 2411,
+      "seq": 147,
+      "tMs": 2138,
       "type": "help_opened",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A41",
+      "actionId": "A34",
       "issueId": "I5",
       "details": {
         "context": "unreadable_barcode",
@@ -2844,39 +2445,39 @@
       }
     },
     {
-      "seq": 178,
-      "tMs": 2411,
+      "seq": 148,
+      "tMs": 2138,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A41",
+      "actionId": "A34",
       "details": {
         "from": "checkout",
         "to": "help"
       }
     },
     {
-      "seq": 179,
-      "tMs": 2411,
+      "seq": 149,
+      "tMs": 2138,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A41",
+      "actionId": "A34",
       "details": {
         "actionName": "issue.open",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 180,
-      "tMs": 2450,
+      "seq": 150,
+      "tMs": 2181,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A42",
+      "actionId": "A35",
       "details": {
         "actionName": "help.choose",
         "target": {
@@ -2885,13 +2486,13 @@
       }
     },
     {
-      "seq": 181,
-      "tMs": 2450,
+      "seq": 151,
+      "tMs": 2181,
       "type": "help_action_selected",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A42",
+      "actionId": "A35",
       "issueId": "I5",
       "details": {
         "context": "unreadable_barcode",
@@ -2899,13 +2500,13 @@
       }
     },
     {
-      "seq": 182,
-      "tMs": 2450,
+      "seq": 152,
+      "tMs": 2181,
       "type": "assistance_requested",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "help",
-      "actionId": "A42",
+      "actionId": "A35",
       "issueId": "I5",
       "requestId": "H1",
       "details": {
@@ -2913,90 +2514,90 @@
       }
     },
     {
-      "seq": 183,
-      "tMs": 2450,
+      "seq": 153,
+      "tMs": 2181,
       "type": "help_closed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "assistance",
-      "actionId": "A42",
+      "actionId": "A35",
       "issueId": "I5",
       "details": {
         "context": "unreadable_barcode"
       }
     },
     {
-      "seq": 184,
-      "tMs": 2450,
+      "seq": 154,
+      "tMs": 2181,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "assistance",
-      "actionId": "A42",
+      "actionId": "A35",
       "details": {
         "from": "help",
         "to": "assistance"
       }
     },
     {
-      "seq": 185,
-      "tMs": 2450,
+      "seq": 155,
+      "tMs": 2181,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "assistance",
-      "actionId": "A42",
+      "actionId": "A35",
       "details": {
         "actionName": "help.choose",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 186,
-      "tMs": 2495,
+      "seq": 156,
+      "tMs": 2233,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "assistance",
-      "actionId": "A43",
+      "actionId": "A36",
       "details": {
         "actionName": "nav.back"
       }
     },
     {
-      "seq": 187,
-      "tMs": 2495,
+      "seq": 157,
+      "tMs": 2233,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A43",
+      "actionId": "A36",
       "details": {
         "from": "assistance",
         "to": "checkout"
       }
     },
     {
-      "seq": 188,
-      "tMs": 2495,
+      "seq": 158,
+      "tMs": 2233,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A43",
+      "actionId": "A36",
       "details": {
         "actionName": "nav.back",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 189,
-      "tMs": 2608,
+      "seq": 159,
+      "tMs": 2347,
       "type": "assistance_completed",
       "actor": "simulated_employee",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A42",
+      "actionId": "A35",
       "issueId": "I5",
       "requestId": "H1",
       "details": {
@@ -3005,14 +2606,14 @@
       }
     },
     {
-      "seq": 190,
-      "tMs": 2608,
+      "seq": 160,
+      "tMs": 2347,
       "type": "quantity_committed",
       "actor": "simulated_employee",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A42",
-      "lineId": "L15",
+      "actionId": "A35",
+      "lineId": "L12",
       "sku": "paper_towels",
       "details": {
         "oldQty": 0,
@@ -3021,28 +2622,31 @@
       }
     },
     {
-      "seq": 191,
-      "tMs": 2608,
+      "seq": 161,
+      "tMs": 2347,
       "type": "issue_resolved",
       "actor": "simulated_employee",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A42",
+      "actionId": "A35",
       "issueId": "I5",
       "details": {
         "issueType": "unreadable_barcode",
         "finalStatus": "resolved",
-        "resolutionMethod": "assistance"
+        "resolutionMethod": "assistance",
+        "physicalItem": "paper_towels",
+        "resolvedSku": "paper_towels",
+        "identificationMatch": true
       }
     },
     {
-      "seq": 192,
-      "tMs": 2636,
+      "seq": 162,
+      "tMs": 2381,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A44",
+      "actionId": "A37",
       "details": {
         "actionName": "physical.confirm",
         "target": {
@@ -3051,14 +2655,14 @@
       }
     },
     {
-      "seq": 193,
-      "tMs": 2636,
+      "seq": 163,
+      "tMs": 2381,
       "type": "verification_requested",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A44",
-      "lineId": "L15",
+      "actionId": "A37",
+      "lineId": "L12",
       "requestId": "R8",
       "details": {
         "method": "bag_scale",
@@ -3066,27 +2670,27 @@
       }
     },
     {
-      "seq": 194,
-      "tMs": 2636,
+      "seq": 164,
+      "tMs": 2381,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A44",
+      "actionId": "A37",
       "details": {
         "actionName": "physical.confirm",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 195,
-      "tMs": 2717,
+      "seq": 165,
+      "tMs": 2465,
       "type": "verification_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A44",
-      "lineId": "L15",
+      "actionId": "A37",
+      "lineId": "L12",
       "requestId": "R8",
       "details": {
         "result": "success",
@@ -3095,60 +2699,60 @@
       }
     },
     {
-      "seq": 196,
-      "tMs": 2729,
+      "seq": 166,
+      "tMs": 2470,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A45",
+      "actionId": "A38",
       "details": {
         "actionName": "pay.start"
       }
     },
     {
-      "seq": 197,
-      "tMs": 2729,
+      "seq": 167,
+      "tMs": 2470,
       "type": "payment_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "checkout",
-      "actionId": "A45"
+      "actionId": "A38"
     },
     {
-      "seq": 198,
-      "tMs": 2729,
+      "seq": 168,
+      "tMs": 2470,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "payment_method",
-      "actionId": "A45",
+      "actionId": "A38",
       "details": {
         "from": "checkout",
         "to": "payment_method"
       }
     },
     {
-      "seq": 199,
-      "tMs": 2729,
+      "seq": 169,
+      "tMs": 2470,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "payment_method",
-      "actionId": "A45",
+      "actionId": "A38",
       "details": {
         "actionName": "pay.start",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 200,
-      "tMs": 2778,
+      "seq": 170,
+      "tMs": 2515,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "payment_method",
-      "actionId": "A46",
+      "actionId": "A39",
       "details": {
         "actionName": "pay.method",
         "target": {
@@ -3157,77 +2761,77 @@
       }
     },
     {
-      "seq": 201,
-      "tMs": 2778,
+      "seq": 171,
+      "tMs": 2515,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "payment_card",
-      "actionId": "A46",
+      "actionId": "A39",
       "details": {
         "from": "payment_method",
         "to": "payment_card"
       }
     },
     {
-      "seq": 202,
-      "tMs": 2778,
+      "seq": 172,
+      "tMs": 2515,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "payment_card",
-      "actionId": "A46",
+      "actionId": "A39",
       "details": {
         "actionName": "pay.method",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 203,
-      "tMs": 2817,
+      "seq": 173,
+      "tMs": 2553,
       "type": "action_attempted",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "payment_card",
-      "actionId": "A47",
+      "actionId": "A40",
       "details": {
         "actionName": "pay.tender"
       }
     },
     {
-      "seq": 204,
-      "tMs": 2818,
+      "seq": 174,
+      "tMs": 2553,
       "type": "screen_changed",
       "actor": "participant",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "processing",
-      "actionId": "A47",
+      "actionId": "A40",
       "details": {
         "from": "payment_card",
         "to": "processing"
       }
     },
     {
-      "seq": 205,
-      "tMs": 2818,
+      "seq": 175,
+      "tMs": 2553,
       "type": "action_result",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "processing",
-      "actionId": "A47",
+      "actionId": "A40",
       "details": {
         "actionName": "pay.tender",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 206,
-      "tMs": 2972,
+      "seq": 176,
+      "tMs": 2707,
       "type": "checkout_completed",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "processing",
-      "actionId": "A47",
+      "actionId": "A40",
       "details": {
         "finalTotalCents": 1143,
         "itemCount": 2,
@@ -3235,13 +2839,13 @@
       }
     },
     {
-      "seq": 207,
-      "tMs": 2972,
+      "seq": 177,
+      "tMs": 2707,
       "type": "task_ended",
       "actor": "system",
-      "taskId": "T6",
+      "taskId": "S3",
       "screen": "payment_complete",
-      "actionId": "A47",
+      "actionId": "A40",
       "details": {
         "outcome": "success",
         "reason": "checkout_completed",
@@ -3250,30 +2854,43 @@
           "other_item_committed": true,
           "original_issue_resolved": true,
           "checkout_completed": true
+        },
+        "parts": {
+          "continued_scanning": {
+            "passed": true,
+            "firstSatisfiedMs": 1929
+          },
+          "issue_resolution": {
+            "passed": true,
+            "firstSatisfiedMs": 2347
+          },
+          "payment": {
+            "passed": true
+          }
         }
       }
     },
     {
-      "seq": 208,
-      "tMs": 2972,
+      "seq": 178,
+      "tMs": 2707,
       "type": "screen_changed",
       "actor": "system",
       "taskId": null,
       "screen": "payment_complete",
-      "actionId": "A47",
+      "actionId": "A40",
       "details": {
         "from": "processing",
         "to": "payment_complete"
       }
     },
     {
-      "seq": 209,
-      "tMs": 3008,
+      "seq": 179,
+      "tMs": 2745,
       "type": "action_attempted",
       "actor": "participant",
       "taskId": null,
       "screen": "payment_complete",
-      "actionId": "A48",
+      "actionId": "A41",
       "details": {
         "actionName": "receipt.choose",
         "target": {
@@ -3282,77 +2899,77 @@
       }
     },
     {
-      "seq": 210,
-      "tMs": 3008,
+      "seq": 180,
+      "tMs": 2745,
       "type": "screen_changed",
       "actor": "participant",
       "taskId": null,
       "screen": "receipt",
-      "actionId": "A48",
+      "actionId": "A41",
       "details": {
         "from": "payment_complete",
         "to": "receipt"
       }
     },
     {
-      "seq": 211,
-      "tMs": 3008,
+      "seq": 181,
+      "tMs": 2745,
       "type": "action_result",
       "actor": "system",
       "taskId": null,
       "screen": "receipt",
-      "actionId": "A48",
+      "actionId": "A41",
       "details": {
         "actionName": "receipt.choose",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 212,
-      "tMs": 3045,
+      "seq": 182,
+      "tMs": 2782,
       "type": "action_attempted",
       "actor": "participant",
       "taskId": null,
       "screen": "receipt",
-      "actionId": "A49",
+      "actionId": "A42",
       "details": {
         "actionName": "receipt.done"
       }
     },
     {
-      "seq": 213,
-      "tMs": 3045,
+      "seq": 183,
+      "tMs": 2782,
       "type": "screen_changed",
       "actor": "participant",
       "taskId": null,
       "screen": "results",
-      "actionId": "A49",
+      "actionId": "A42",
       "details": {
         "from": "receipt",
         "to": "results"
       }
     },
     {
-      "seq": 214,
-      "tMs": 3045,
+      "seq": 184,
+      "tMs": 2782,
       "type": "action_result",
       "actor": "system",
       "taskId": null,
       "screen": "results",
-      "actionId": "A49",
+      "actionId": "A42",
       "details": {
         "actionName": "receipt.done",
         "outcome": "accepted"
       }
     },
     {
-      "seq": 215,
-      "tMs": 3045,
+      "seq": 185,
+      "tMs": 2782,
       "type": "session_ended",
       "actor": "participant",
       "taskId": null,
       "screen": "results",
-      "actionId": "A49",
+      "actionId": "A42",
       "details": {
         "mode": "study",
         "condition": "redesign",

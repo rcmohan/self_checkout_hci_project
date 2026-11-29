@@ -308,6 +308,9 @@ table { width: 100%; border-collapse: collapse; }
 .meta dd { margin: 0; word-break: break-all; }
 .sheet textarea { width: 100%; height: 180px; margin-top: 6px; padding: 10px; font: 12px/1.4 Consolas, monospace; border: 2px solid #8a909a; border-radius: 8px; resize: vertical; }
 .copy-status { min-height: 22px; font-weight: 700; }
+.reset { width: min(720px, 100%); margin: 0 auto; padding-top: 96px; text-align: center; font-size: 14px; }
+.reset p { margin: 0 0 4px; font-size: 20px; color: var(--red-dark); }
+.btn-text { min-height: 44px; padding: 6px 12px; background: none; border: 0; color: var(--text); text-decoration: underline; cursor: pointer; }
 .ready .sheet { margin: auto; text-align: center; }
 .goal { font-size: 22px; font-weight: 600; }
 .overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(15, 17, 21, .6); z-index: 20; }
@@ -414,9 +417,9 @@ table { width: 100%; border-collapse: collapse; }
   'use strict';
 
   SCO.config = {
-    schemaVersion: '1.1',
-    prototypeVersion: '1.2.1',
-    scenarioVersion: '1.1',
+    schemaVersion: '1.2',
+    prototypeVersion: '1.3.0',
+    scenarioVersion: '2.0',
 
     /* Label written into every export. Only a "redesign" interface ships here. */
     condition: 'redesign',
@@ -459,8 +462,8 @@ table { width: 100%; border-collapse: collapse; }
     },
 
     /* Study-mode task order. Can be overridden per participant with
-     * index.html?order=T2,T1,T3,T5,T4,T6 for counterbalancing. */
-    taskOrder: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'],
+     * index.html?order=S2,S1,S3 for counterbalancing. */
+    taskOrder: ['S1', 'S2', 'S3'],
 
     /* Physical items offered in the practice-mode simulation panel. */
     practiceBasket: ['eggs', 'milk', 'bread', 'juice', 'cereal', 'soup',
@@ -484,45 +487,30 @@ table { width: 100%; border-collapse: collapse; }
      *              observable constraint violations (never to guide the UI).
      */
     tasks: {
-      T1: {
-        goal: 'You are buying three cans of Tomato Soup. Add all three to your order.',
-        resetBefore: true, start: 'welcome', seed: [],
-        basket: ['soup', 'bread', 'milk'],
-        intended: { soup: 3 }
-      },
-      T2: {
-        goal: 'You have one carton of Large Eggs and one loaf of Sandwich Bread. Make sure your order matches what you are buying.',
-        resetBefore: true, start: 'checkout',
-        seed: [{ sku: 'bread', qty: 1 }, { sku: 'eggs', qty: 1 }],
-        duplicateRead: 'eggs', duplicatePresentation: 'prompt',
-        basket: ['eggs', 'bread'],
-        intended: { bread: 1, eggs: 1 }
-      },
-      T3: {
-        goal: 'You have changed your mind and no longer want to buy the Whole Milk. Make sure you are not charged for it.',
+      /* Managing and correcting scanned items: quantity, double scan, unwanted
+       * item. Milk is seeded first so that it is the oldest row. */
+      S1: {
+        goal: 'Add three cans of Tomato Soup to your order. You have one carton of Large Eggs, and you no longer want the Whole Milk, so make sure you are not charged for it. Keep your other items.',
         resetBefore: true, start: 'checkout',
         seed: [{ sku: 'milk', qty: 1 }, { sku: 'bread', qty: 1 }, { sku: 'juice', qty: 1 },
-          { sku: 'cereal', qty: 1 }, { sku: 'bananas', qty: 1 }],
-        basket: ['milk', 'bread', 'juice', 'cereal'],
-        intended: { bread: 1, juice: 1, cereal: 1, bananas: 1 }
+          { sku: 'cereal', qty: 1 }, { sku: 'eggs', qty: 1 }],
+        duplicateRead: 'eggs', duplicatePresentation: 'prompt',
+        basket: ['soup'],
+        intended: { soup: 3, eggs: 1, bread: 1, juice: 1, cereal: 1 }
       },
-      T4: {
-        goal: 'Add the box of Cereal in your basket to your order.',
+      /* Handling scanning difficulties: unreadable barcode and produce. */
+      S2: {
+        goal: 'Add the box of Cereal and the Gala Apples in your basket to your order.',
         resetBefore: true, start: 'checkout',
         seed: [{ sku: 'eggs', qty: 1 }, { sku: 'bread', qty: 1 }],
         unreadable: { cereal: -1 },
-        basket: ['cereal'],
-        intended: { eggs: 1, bread: 1, cereal: 1 }
-      },
-      T5: {
-        goal: 'Add the Gala Apples in your basket to your order.',
-        resetBefore: true, start: 'checkout',
-        seed: [{ sku: 'eggs', qty: 1 }],
         assistedSku: 'gala_apples',
-        basket: ['gala_apples', 'bananas'],
-        intended: { eggs: 1, gala_apples: 1 }
+        basket: ['cereal', 'gala_apples', 'bananas'],
+        intended: { eggs: 1, bread: 1, cereal: 1, gala_apples: 1 }
       },
-      T6: {
+      /* Managing interrupted checkout: set a problem aside, keep scanning,
+       * resolve it, then pay. */
+      S3: {
         goal: 'Buy the Paper Towels and the Orange Juice. Start with the Paper Towels. If there is a problem with them, add the Orange Juice before you sort it out. Then pay.',
         resetBefore: true, start: 'welcome', seed: [],
         unreadable: { paper_towels: -1 },
@@ -588,7 +576,8 @@ table { width: 100%; border-collapse: collapse; }
 </script>
   <script>
 /* Scenario engine: task success predicates and constraint checks. Predicates
- * look only at transaction state, so they do not depend on the path taken. */
+ * look only at transaction state, so they do not depend on the path taken.
+ * Each scenario is scored as a whole and by its parts. */
 (function (SCO) {
   'use strict';
 
@@ -622,44 +611,33 @@ table { width: 100%; border-collapse: collapse; }
   }
 
   var predicates = {
-    T1: function (s) {
+    S1: function (s) {
       return {
-        correct_quantity: quantityOf(s, 'soup') === 3,
-        verified: linesFor(s, 'soup').length > 0 && verified(s, 'soup'),
-        no_open_issue: noOpenIssueFor(s, 'soup')
+        soup_quantity_correct: quantityOf(s, 'soup') === 3,
+        soup_verified: linesFor(s, 'soup').length > 0 && verified(s, 'soup'),
+        soup_no_open_issue: noOpenIssueFor(s, 'soup'),
+        eggs_quantity_correct: quantityOf(s, 'eggs') === 1,
+        eggs_verified: verified(s, 'eggs'),
+        duplicate_cleared: noOpenType(s, 'possible_duplicate') && noOpenIssueFor(s, 'eggs'),
+        milk_removed: quantityOf(s, 'milk') === 0,
+        milk_removal_verified: noOpenIssueFor(s, 'milk') &&
+          !s.requests.some(function (r) { return r.sku === 'milk'; }),
+        other_items_kept: ['bread', 'juice', 'cereal'].every(function (sku) { return quantityOf(s, sku) === 1; })
       };
     },
-    T2: function (s) {
+    S2: function (s) {
+      var apples = linesFor(s, 'gala_apples');
       return {
-        intended_quantity: quantityOf(s, 'eggs') === 1,
-        verified: verified(s, 'eggs'),
-        issue_cleared: noOpenType(s, 'possible_duplicate') && noOpenIssueFor(s, 'eggs')
+        cereal_identified: quantityOf(s, 'cereal') === 1,
+        cereal_verified: linesFor(s, 'cereal').length > 0 && verified(s, 'cereal'),
+        scan_problem_cleared: noOpenType(s, 'unreadable_barcode'),
+        apples_identified: apples.length === 1,
+        apples_weighed: apples.length === 1 && apples[0].weight > 0,
+        apples_verified: apples.length === 1 && verified(s, 'gala_apples'),
+        produce_problem_cleared: noOpenType(s, 'produce_identification')
       };
     },
-    T3: function (s) {
-      return {
-        line_removed: quantityOf(s, 'milk') === 0,
-        verification_complete: noOpenIssueFor(s, 'milk') &&
-          !s.requests.some(function (r) { return r.sku === 'milk'; })
-      };
-    },
-    T4: function (s) {
-      return {
-        item_identified: quantityOf(s, 'cereal') === 1,
-        verified: linesFor(s, 'cereal').length > 0 && verified(s, 'cereal'),
-        recovery_complete: noOpenType(s, 'unreadable_barcode')
-      };
-    },
-    T5: function (s) {
-      var lines = linesFor(s, 'gala_apples');
-      return {
-        correct_produce: lines.length === 1,
-        weight_committed: lines.length === 1 && lines[0].weight > 0,
-        verified: lines.length === 1 && verified(s, 'gala_apples'),
-        no_open_issue: noOpenType(s, 'produce_identification')
-      };
-    },
-    T6: function (s) {
+    S3: function (s) {
       /* After payment the order is the receipt snapshot held in state.lines. */
       var original = s.issues.filter(function (i) { return i.simItem === 'paper_towels'; });
       return {
@@ -673,25 +651,44 @@ table { width: 100%; border-collapse: collapse; }
     }
   };
 
+  /* The criteria that make up each part of a scenario. `other_items_kept`
+   * belongs to no part: it is true at the start and only guards the whole. */
+  var partCriteria = {
+    S1: {
+      quantity_adjustment: ['soup_quantity_correct', 'soup_verified', 'soup_no_open_issue'],
+      duplicate_correction: ['eggs_quantity_correct', 'eggs_verified', 'duplicate_cleared'],
+      item_removal: ['milk_removed', 'milk_removal_verified']
+    },
+    S2: {
+      barcode_recovery: ['cereal_identified', 'cereal_verified', 'scan_problem_cleared'],
+      produce_identification: ['apples_identified', 'apples_weighed', 'apples_verified', 'produce_problem_cleared']
+    },
+    S3: {
+      continued_scanning: ['other_item_committed'],
+      issue_resolution: ['original_issue_resolved'],
+      payment: ['checkout_completed']
+    }
+  };
+
   function evaluate(taskId, state) {
     var fn = predicates[taskId];
-    if (!fn) return { passed: false, criteria: {} };
+    if (!fn) return { passed: false, criteria: {}, parts: {} };
     var criteria = fn(state);
-    return {
-      passed: Object.keys(criteria).every(function (k) { return criteria[k]; }),
-      criteria: criteria
-    };
+    var holds = function (k) { return criteria[k]; };
+    var parts = {};
+    Object.keys(partCriteria[taskId]).forEach(function (name) {
+      parts[name] = partCriteria[taskId][name].every(holds);
+    });
+    return { passed: Object.keys(criteria).every(holds), criteria: criteria, parts: parts };
   }
 
   /* Outcome when the participant says they are done. "partial" means at least
-   * one criterion that reflects progress toward the goal is met. */
+   * one criterion that reflects progress toward the goal is met. None of these
+   * may be true when the scenario starts. */
   var progressKeys = {
-    T1: ['correct_quantity'],
-    T2: ['intended_quantity'],
-    T3: ['line_removed'],
-    T4: ['item_identified'],
-    T5: ['correct_produce'],
-    T6: ['other_item_committed', 'original_issue_resolved', 'checkout_completed']
+    S1: ['soup_quantity_correct', 'eggs_quantity_correct', 'milk_removed'],
+    S2: ['cereal_identified', 'apples_identified'],
+    S3: ['other_item_committed', 'original_issue_resolved', 'checkout_completed']
   };
 
   function outcomeFor(taskId, result) {
@@ -1576,10 +1573,14 @@ table { width: 100%; border-collapse: collapse; }
       record.outcome = outcome;
       record.predicate = result;
       record.endMs = ctx.now();
+      var parts = {};
+      Object.keys(result.parts).forEach(function (name) {
+        parts[name] = { passed: result.parts[name], firstSatisfiedMs: (record.partsMs || {})[name] };
+      });
       emit('task_ended', {
         actor: 'system', taskId: taskId,
         details: { outcome: outcome, reason: reason, predicatePassed: result.passed, criteria: result.criteria,
-          firstSatisfiedMs: record.firstSatisfiedMs, censored: outcome === 'unfinished' || undefined }
+          parts: parts, firstSatisfiedMs: record.firstSatisfiedMs, censored: outcome === 'unfinished' || undefined }
       });
       s.tasks.activeId = null;
     }
@@ -2033,11 +2034,17 @@ table { width: 100%; border-collapse: collapse; }
         emit('help_closed', { taskId: previous.tasks.activeId, issueId: previous.ui.params.issueId,
           details: { context: prior ? prior.type : (previous.ui.params.context || 'general') } });
       }
-      /* Remember the first moment the active task's predicate became true. */
+      /* Remember the first moment the active task, and each of its parts, was met. */
       if (s.tasks.activeId) {
         var record = s.tasks.records[s.tasks.index];
-        if (record && record.firstSatisfiedMs === undefined &&
-            scenario.evaluate(record.taskId, s).passed) record.firstSatisfiedMs = ctx.now();
+        if (record) {
+          var met = scenario.evaluate(record.taskId, s);
+          if (record.firstSatisfiedMs === undefined && met.passed) record.firstSatisfiedMs = ctx.now();
+          record.partsMs = record.partsMs || {};
+          Object.keys(met.parts).forEach(function (name) {
+            if (record.partsMs[name] === undefined && met.parts[name]) record.partsMs[name] = ctx.now();
+          });
+        }
       }
       return out;
     }
@@ -2225,6 +2232,18 @@ table { width: 100%; border-collapse: collapse; }
       /* A goal first met by the final payment has no earlier timestamp. */
       var metAt = ended ? ended.details.firstSatisfiedMs : undefined;
       if (metAt === undefined && ended && ended.details.predicatePassed) metAt = ended.tMs;
+      /* As above, a part first met by the final payment has no earlier timestamp. */
+      var parts = null;
+      if (ended) {
+        parts = {};
+        Object.keys(ended.details.parts).forEach(function (name) {
+          var part = ended.details.parts[name];
+          var at = part.firstSatisfiedMs;
+          if (at === undefined && part.passed) at = ended.tMs;
+          parts[name] = { passed: part.passed,
+            firstSatisfiedAfterMs: at === undefined ? null : at - started.tMs };
+        });
+      }
       return {
         taskId: id,
         outcome: ended ? ended.details.outcome : (started ? 'unfinished' : 'not_started'),
@@ -2237,6 +2256,7 @@ table { width: 100%; border-collapse: collapse; }
         }) : false,
         predicatePassed: ended ? ended.details.predicatePassed : null,
         criteria: ended ? ended.details.criteria : null,
+        parts: parts,
         participantErrors: m.participantErrors,
         scenarioFailures: m.scenarioFailures,
         helpOpens: m.helpOpens,
@@ -2343,7 +2363,7 @@ table { width: 100%; border-collapse: collapse; }
         var raw = storage.getItem(KEY);
         if (!raw) return null;
         var data = JSON.parse(raw);
-        if (!data || data.v !== 1 || !data.log || !data.state) return null;
+        if (!data || data.v !== 2 || !data.log || !data.state) return null;
         return data;
       } catch (err) {
         problem = 'read_failed';
@@ -2432,7 +2452,7 @@ table { width: 100%; border-collapse: collapse; }
     /* Only an explicit resume claims an existing checkpoint. */
     function checkpoint(claim) {
       if (!log) return;
-      store.write({ v: 1, owner: owner, savedAt: wallNow(), actionCounter: actionCounter,
+      store.write({ v: 2, owner: owner, savedAt: wallNow(), actionCounter: actionCounter,
         state: state, log: log.snapshot() }, claim);
     }
 
@@ -3363,7 +3383,7 @@ table { width: 100%; border-collapse: collapse; }
           ['study', 'practice'].map(function (mode) {
             return '<label class="choice"><input type="radio" name="mode" value="' + mode + '" data-fk="mode-' + mode + '"' +
               (view.mode === mode ? ' checked' : '') + '><span><b>' + (mode === 'study' ? 'Study tasks' : 'Practice (free exploration)') +
-              '</b><small>' + (mode === 'study' ? app.config.taskOrder.length + ' short shopping tasks.' : 'Try the kiosk without tasks.') + '</small></span></label>';
+              '</b><small>' + (mode === 'study' ? app.config.taskOrder.length + ' shopping tasks.' : 'Try the kiosk without tasks.') + '</small></span></label>';
           }).join('') + '</fieldset>' + local('Start', 'start', { cls: 'btn btn-primary btn-wide' });
       return '<main class="page">' + warningHtml() + '<div class="card sheet"><h1 tabindex="-1" data-heading>Self Checkout prototype study</h1>' +
         '<p>This is a simulation. Nothing is bought, and you will never be asked for card, membership or personal details.</p>' +
@@ -3407,7 +3427,10 @@ table { width: 100%; border-collapse: collapse; }
         '<label id="json-label" for="json">' + pasteLabel(data) + '</label>' +
         '<textarea id="json" data-fk="json" readonly spellcheck="false">' + esc(data.paste || '') + '</textarea>' +
         '<p class="muted">The data stays in this browser until you delete it. Copying or downloading does not delete it.</p>' +
-        local('Delete local session / Start new session', 'ask-delete') + '</div></main>';
+        '</div>' +
+        /* Set well apart from Copy and Download so it is not pressed by mistake. */
+        '<div class="reset"><p>Delete the session only after you have submitted your survey response.</p>' +
+        local('Delete local session / Start new session', 'ask-delete', { cls: 'btn-text' }) + '</div></main>';
     }
 
     function studyBar(state) {

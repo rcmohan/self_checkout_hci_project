@@ -489,120 +489,175 @@
   /* ---------- study tasks ---------- */
 
   function finish(h) { h.d('task.done'); return h.doc(); }
+  function passedParts(task) {
+    return Object.keys(task.parts).filter(function (name) { return task.parts[name].passed; });
+  }
 
-  test('T1 succeeds by repeated scanning or by direct quantity entry', function () {
-    var a = harness().study('T1');
-    a.d('kiosk.start');
-    a.add('soup'); a.add('soup'); a.add('soup');
-    equal(finish(a).tasks[0].outcome, 'success');
-    var b = harness().study('T1');
+  /* The three goals of S1, usable in any order. */
+  function fixDuplicate(h) { h.d('help.choose', { option: 'remove_duplicate' }); h.run(); }
+  function addThreeSoups(h) { h.add('soup'); h.add('soup'); h.add('soup'); }
+  function removeMilk(h) {
+    h.d('remove.open', { lineId: h.line('milk').lineId });
+    h.d('remove.confirm', { reason: 'unwanted' });
+    h.perform();
+  }
+  function runS1(h) { fixDuplicate(h); addThreeSoups(h); removeMilk(h); }
+
+  test('S1 starts on the duplicate prompt with nothing achieved', function () {
+    var h = harness().study('S1');
+    equal([h.s().ui.screen, h.qty('eggs'), h.s().lines.length, h.s().lines[0].sku], ['help', 2, 5, 'milk']);
+    var task = finish(h).tasks[0];
+    equal([task.outcome, passedParts(task), task.criteria.other_items_kept], ['failure', [], true]);
+  });
+
+  test('S1 succeeds by repeated scanning or direct entry, in any order', function () {
+    var a = harness().study('S1');
+    runS1(a);
+    var first = finish(a);
+    equal([first.tasks[0].outcome, first.summary.participantErrors], ['success', 0]);
+    equal(passedParts(first.tasks[0]), ['quantity_adjustment', 'duplicate_correction', 'item_removal']);
+
+    var b = harness().study('S1');
+    b.d('help.choose', { option: 'set_aside' });
+    removeMilk(b);
     b.add('soup');
     var line = b.line('soup').lineId;
     b.d('qty.open', { lineId: line });
     b.d('qty.submit', { lineId: line, value: '3' });
     b.perform();
-    equal(finish(b).tasks[0].outcome, 'success');
+    b.d('qty.step', { lineId: b.line('eggs').lineId, delta: -1 });
+    b.d('decrease.confirm', { reason: 'duplicate' });
+    b.run();
+    var parts = finish(b).tasks[0].parts;
+    ok(parts.item_removal.firstSatisfiedAfterMs < parts.quantity_adjustment.firstSatisfiedAfterMs, 'removal first');
+    ok(parts.quantity_adjustment.firstSatisfiedAfterMs < parts.duplicate_correction.firstSatisfiedAfterMs, 'eggs last');
+
+    var c = harness().study('S1');
+    c.d('help.choose', { option: 'request_assistance' });
+    c.run();
+    addThreeSoups(c);
+    removeMilk(c);
+    equal(finish(c).tasks[0].outcome, 'success');
   });
 
-  test('T1 is not successful while verification is pending', function () {
-    var h = harness().study('T1');
+  test('S1 does not count a quantity that is still awaiting verification', function () {
+    var h = harness().study('S1');
+    fixDuplicate(h);
     h.add('soup');
     var line = h.line('soup').lineId;
     h.d('qty.open', { lineId: line });
     h.d('qty.submit', { lineId: line, value: '3' });
-    var doc = finish(h);
-    equal([doc.tasks[0].outcome, doc.tasks[0].criteria.correct_quantity], ['failure', false]);
+    var task = finish(h).tasks[0];
+    equal([task.outcome, task.criteria.soup_quantity_correct, task.parts.quantity_adjustment.passed],
+      ['partial', false, false]);
+    equal(passedParts(task), ['duplicate_correction']);
   });
 
-  test('T2 succeeds via the duplicate prompt, minus button, or associate', function () {
-    var a = harness().study('T2');
-    equal([a.s().ui.screen, a.qty('eggs')], ['help', 2]);
-    a.d('help.choose', { option: 'remove_duplicate' });
-    a.run();
-    equal(finish(a).tasks[0].outcome, 'success');
-
-    var b = harness().study('T2');
-    b.d('help.choose', { option: 'set_aside' });
-    b.d('qty.step', { lineId: b.line('eggs').lineId, delta: -1 });
-    b.d('decrease.confirm', { reason: 'duplicate' });
-    b.run();
-    equal(finish(b).tasks[0].outcome, 'success');
-
-    var c = harness().study('T2');
-    c.d('help.choose', { option: 'request_assistance' });
-    c.run();
-    equal(finish(c).tasks[0].outcome, 'success');
-  });
-
-  test('T2 Keep both is a participant error and not a success', function () {
-    var h = harness().study('T2');
+  test('S1 Keep both is a participant error and fails only that part', function () {
+    var h = harness().study('S1');
     h.d('help.choose', { option: 'keep_both' });
+    addThreeSoups(h);
+    removeMilk(h);
     var doc = finish(h);
-    equal([doc.tasks[0].outcome, doc.summary.participantErrors, doc.summary.scenarioFailures], ['failure', 1, 1]);
+    equal([doc.tasks[0].outcome, doc.summary.participantErrors, doc.summary.scenarioFailures], ['partial', 1, 1]);
+    equal(passedParts(doc.tasks[0]), ['quantity_adjustment', 'item_removal']);
+  });
+
+  test('S1 removing a wanted item is an error and prevents success', function () {
+    var h = harness().study('S1');
+    runS1(h);
+    h.d('remove.open', { lineId: h.line('bread').lineId });
+    h.d('remove.confirm', { reason: 'unwanted' });
+    h.perform();
+    var doc = finish(h);
+    equal([doc.tasks[0].outcome, doc.tasks[0].criteria.other_items_kept, doc.summary.participantErrors],
+      ['partial', false, 1]);
+    ok(doc.tasks[0].firstSatisfiedAfterMs > 0, 'the goal was met before it was undone');
   });
 
   test('Canceling duplicate removal restores the duplicate issue', function () {
-    var h = harness({ configure: function (c) { c.verification.approvalForDuplicateCorrection = true; } }).study('T2');
+    var h = harness({ configure: function (c) { c.verification.approvalForDuplicateCorrection = true; } }).study('S1');
     h.d('help.choose', { option: 'remove_duplicate' });
     h.d('request.cancel', { requestId: h.s().requests[0].requestId });
     equal([h.open().length, h.open()[0].type, h.qty('eggs')], [1, 'possible_duplicate', 2]);
   });
 
-  test('T3 succeeds by trash; removing a wrong line is an error', function () {
-    var a = harness().study('T3');
-    a.d('remove.open', { lineId: a.line('milk').lineId });
-    a.d('remove.confirm', { reason: 'unwanted' });
-    a.perform();
-    var doc = finish(a);
-    equal([doc.tasks[0].outcome, doc.summary.participantErrors], ['success', 0]);
-    var b = harness().study('T3');
-    b.d('remove.open', { lineId: b.line('bread').lineId });
-    b.d('remove.confirm', { reason: 'unwanted' });
-    equal(finish(b).summary.participantErrors, 1);
-  });
+  function cerealByCode(h) {
+    h.scan('cereal');
+    h.d('help.choose', { option: 'enter_code' });
+    h.d('manual.submit', { code: '100105' });
+    h.perform();
+  }
+  function applesBySearch(h) {
+    h.d('lookup.open');
+    h.d('lookup.select', { sku: 'gala_apples' });
+    h.d('scale.place');
+    h.d('weigh.confirm');
+    h.perform();
+  }
 
-  test('T4 succeeds by code entry, lookup, or associate', function () {
-    var a = harness().study('T4');
+  test('S2 cereal can be recovered by code entry, lookup, or associate', function () {
+    var a = harness().study('S2');
     a.scan('cereal');
     a.d('help.choose', { option: 'retry_scan' });
-    equal(a.open().length, 1, 'cereal never reads in T4');
+    equal(a.open().length, 1, 'cereal never reads in S2');
     a.d('help.choose', { option: 'enter_code' });
     a.d('manual.submit', { code: '100105' });
     a.perform();
+    applesBySearch(a);
     equal(finish(a).tasks[0].outcome, 'success');
-    var b = harness().study('T4');
+
+    var b = harness().study('S2');
     b.scan('cereal');
     b.d('help.choose', { option: 'lookup_item' });
     b.d('lookup.select', { sku: 'cereal' });
     b.perform();
+    applesBySearch(b);
     equal(finish(b).tasks[0].outcome, 'success');
-    var c = harness().study('T4');
+
+    var c = harness().study('S2');
     c.scan('cereal');
     c.d('help.choose', { option: 'request_assistance' });
     c.run();
     c.perform();
+    applesBySearch(c);
     equal(finish(c).tasks[0].outcome, 'success');
   });
 
-  test('T5 succeeds by search or PLU entry', function () {
-    var a = harness().study('T5');
+  test('S2 produce can be added by PLU entry or through Help', function () {
+    var a = harness().study('S2');
+    cerealByCode(a);
     a.d('lookup.open');
-    a.d('lookup.select', { sku: 'gala_apples' });
+    a.d('lookup.manual');
+    a.d('manual.submit', { code: '4135' });
     a.d('scale.place');
     a.d('weigh.confirm');
     a.perform();
     equal(finish(a).tasks[0].outcome, 'success');
-    var b = harness().study('T5');
-    b.d('lookup.open');
-    b.d('lookup.manual');
-    b.d('manual.submit', { code: '4135' });
-    b.d('scale.place');
-    b.d('weigh.confirm');
+
+    var b = harness().study('S2');
+    cerealByCode(b);
+    b.d('help.open');
+    b.d('help.choose', { option: 'report_produce' });
+    b.d('help.choose', { option: 'request_assistance' });
+    b.run();
     b.perform();
     equal(finish(b).tasks[0].outcome, 'success');
   });
 
-  function runT6(h) {
+  test('S2 with only one of its two items is partial', function () {
+    var a = harness().study('S2');
+    cerealByCode(a);
+    var first = finish(a).tasks[0];
+    equal([first.outcome, passedParts(first), first.parts.produce_identification.firstSatisfiedAfterMs],
+      ['partial', ['barcode_recovery'], null]);
+    var b = harness().study('S2');
+    applesBySearch(b);
+    var second = finish(b).tasks[0];
+    equal([second.outcome, passedParts(second)], ['partial', ['produce_identification']]);
+  });
+
+  function runS3(h) {
     h.d('kiosk.start');
     h.scan('paper_towels');
     h.d('help.choose', { option: 'set_aside' });
@@ -614,29 +669,27 @@
     h.pay();
   }
 
-  test('T6 ends automatically at checkout with success', function () {
-    var h = harness().study('T6');
-    runT6(h);
+  test('S3 ends automatically at checkout with success', function () {
+    var h = harness().study('S3');
+    runS3(h);
     equal([h.s().ui.screen, h.s().tasks.activeId], ['payment_complete', null]);
     h.d('receipt.done');
     var doc = h.doc();
     equal([doc.status, doc.tasks[0].outcome, doc.summary.checkoutsCompleted], ['completed', 'success', 1]);
     equal(h.events('task_ended')[0].details.reason, 'checkout_completed');
+    equal(doc.tasks[0].parts.payment, { passed: true, firstSatisfiedAfterMs: doc.tasks[0].durationMs });
   });
 
-  test('A full six-task session reconciles summaries with events', function () {
+  test('A full three-scenario session reconciles summaries with events', function () {
     var h = harness();
     h.d('session.start', { mode: 'study' });
-    h.d('task.start'); h.add('soup'); h.add('soup'); h.add('soup'); h.d('task.done');
-    h.d('task.start'); h.d('help.choose', { option: 'remove_duplicate' }); h.run(); h.d('task.done');
-    h.d('task.start'); h.d('remove.open', { lineId: h.line('milk').lineId });
-    h.d('remove.confirm', { reason: 'unwanted' }); h.perform(); h.d('task.done');
-    h.d('task.start'); h.scan('cereal'); h.d('help.choose', { option: 'request_assistance' }); h.run(); h.perform(); h.d('task.done');
-    h.d('task.start'); h.d('task.abandon');
-    h.d('task.start'); runT6(h); h.d('receipt.done');
+    h.d('task.start'); runS1(h); h.d('task.done');
+    h.d('task.start'); h.scan('cereal'); h.d('help.choose', { option: 'request_assistance' }); h.run(); h.perform(); h.d('task.abandon');
+    h.d('task.start'); runS3(h); h.d('receipt.done');
     var doc = h.doc();
-    equal(doc.tasks.map(function (t) { return t.outcome; }),
-      ['success', 'success', 'success', 'success', 'abandoned', 'success']);
+    equal([doc.schemaVersion, doc.scenarioVersion, doc.taskOrder], ['1.2', '2.0', ['S1', 'S2', 'S3']]);
+    equal(doc.tasks.map(function (t) { return t.outcome; }), ['success', 'abandoned', 'success']);
+    equal(passedParts(doc.tasks[1]), ['barcode_recovery']);
     equal(doc.status, 'completed');
     doc.events.forEach(function (e, i) {
       equal(e.seq, i + 1);
@@ -647,8 +700,8 @@
     equal(doc.events[0].type, 'session_started');
     equal(doc.events[doc.events.length - 1].type, 'session_ended');
     function n(type) { return doc.events.filter(function (e) { return e.type === type; }).length; }
-    equal([n('task_started'), n('task_ended'), n('task_abandoned'), n('transaction_reset')], [6, 6, 1, 6]);
-    equal(doc.summary.tasksCompleted, 5);
+    equal([n('task_started'), n('task_ended'), n('task_abandoned'), n('transaction_reset')], [3, 3, 1, 3]);
+    equal(doc.summary.tasksCompleted, 2);
     equal(doc.summary.quantityEdits, n('quantity_requested'));
     equal(doc.summary.removalsCompleted, n('removal_committed'));
     equal(doc.summary.assistanceRequests, n('assistance_requested'));
@@ -662,12 +715,10 @@
       ok(ids[e.actionId], 'async result correlates with an attempted action');
     });
     ['session_started', 'session_ended', 'task_started', 'task_ended', 'screen_changed', 'action_attempted',
-      'action_result', 'scan_attempted', 'scan_result', 'quantity_requested', 'quantity_committed',
-      'removal_requested', 'removal_committed', 'help_opened', 'help_action_selected', 'help_closed',
-      'issue_opened', 'issue_deferred', 'issue_resolved', 'verification_requested', 'verification_result',
-      'assistance_requested', 'assistance_completed', 'payment_attempted', 'checkout_completed',
-      'task_abandoned', 'transaction_reset'].forEach(function (type) {
-      if (type === 'quantity_requested') return;
+      'action_result', 'scan_attempted', 'scan_result', 'removal_requested', 'removal_committed', 'help_opened',
+      'help_action_selected', 'help_closed', 'issue_opened', 'issue_deferred', 'issue_resolved',
+      'verification_requested', 'verification_result', 'assistance_requested', 'assistance_completed',
+      'payment_attempted', 'checkout_completed', 'task_abandoned', 'transaction_reset'].forEach(function (type) {
       ok(n(type) > 0, 'missing event type ' + type);
     });
   });
@@ -708,8 +759,8 @@
     });
   }
 
-  test('T6 does not count a towel problem closed with a different item', function () {
-    var h = harness().study('T6');
+  test('S3 does not count a towel problem closed with a different item', function () {
+    var h = harness().study('S3');
     h.d('kiosk.start');
     h.scan('paper_towels');
     h.d('help.choose', { option: 'set_aside' });
@@ -739,7 +790,7 @@
 
   test('Correct identification is recorded for lookup, code entry and assistance', function () {
     ['lookup', 'code', 'assist'].forEach(function (path) {
-      var h = harness().study('T6');
+      var h = harness().study('S3');
       h.d('kiosk.start');
       h.scan('paper_towels');
       if (path === 'lookup') { h.d('help.choose', { option: 'lookup_item' }); h.d('lookup.select', { sku: 'paper_towels' }); }
@@ -757,16 +808,16 @@
 
   test('Hidden time is split by task and reload-cut intervals are counted apart', function () {
     var a = harness();
-    a.config.taskOrder = ['T1', 'T2'];
+    a.config.taskOrder = ['S1', 'S2'];
     a.d('session.start', { mode: 'study' });
     function see(h, state) { h.app.dispatch('system.visibility', { state: state }, 'system'); }
     see(a, 'hidden');
     var b = harness({ storage: a.storage, wall: a.wall + 60000 });
-    b.config.taskOrder = ['T1', 'T2'];
+    b.config.taskOrder = ['S1', 'S2'];
     b.app.resume();
     b.d('task.start');
     see(b, 'hidden'); b.time += 4000; see(b, 'visible');
-    b.add('soup'); b.add('soup'); b.add('soup');
+    runS1(b);
     b.d('task.done');
     see(b, 'hidden'); b.time += 7000;
     see(b, 'visible');
